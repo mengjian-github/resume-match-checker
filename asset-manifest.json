@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/repeat-once.svg",
+    "/images/entities/boundary-cpp.svg",
+    "/images/entities/boundary-csharp.svg",
+    "/images/entities/boundary-sql.svg",
+    "/images/entities/boundary-java.svg",
+    "/images/entities/alias.svg",
+    "/images/entities/boilerplate.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,1181 @@
+{
+  "title": "Resume Match Checker – Free, Private, No Sign-Up",
+  "description": "Paste a resume and a job description to see which keywords match and which are missing. Free, private, in your browser — nothing is uploaded, no sign-up.",
+  "brandName": "Resume Match Checker",
+  "domain": "resumematchchecker.com",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Resume Match Checker – Free, Private, No Sign-Up",
+    "description": "Compare a resume with a job description in your browser and see a transparent keyword coverage score with required and preferred skills, missing keywords and highlighted matches.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Match checker",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "1853baf3ef7cdf8c2c53aa1e94e014babc2387a922c4ecb48e2b6f3f1fb611ea",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:32ec01e33a81cca7e5f4d56fd8951ed5a5a3c7be75c9c7b1798eba9c0a7202fd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/job-description-keyword-extractor/",
+    "contentKey": "job-description-keyword-extractor",
+    "title": "Job Description Keyword Extractor – Resume Match Checker",
+    "description": "Job description keyword extractor that pulls required and preferred skills into an editable list. Copy terms in one tap and tailor your resume with honest evidence.",
+    "index": true,
+    "canonical": "/job-description-keyword-extractor/",
+    "navLabel": "Keyword extractor",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/job-description-keyword-extractor/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ea861e76e061ac72a493794932ef3533232d8220023646e4dd4986775bd40765",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:61787927576809af57164b6bffaa83b6b75744ccc460a08a6e8a5fa6fd85daab",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Resume Match Checker – Contact",
+    "description": "Contact Resume Match Checker through the site message form for tool bugs, feature requests, privacy questions or policy enquiries.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Resume Match Checker – Contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b95581bb56ed4188123a407043b6acb85c1208e83de85e37c3bd416300e8397a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:74a033bf2b73a658e94b10806d25c038c4f449fed88839ad7ddbe7c0c1e4cf06",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Resume Match Checker – Privacy Policy",
+    "description": "How Resume Match Checker handles resume text, job descriptions, local files, exports and messages sent through the contact form.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Resume Match Checker – Privacy Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9885283244775e2da95a2db848aa29356d86441c7ffd0988886a5c698fd1ccb6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d5b3b8cbc6c142b7b9e239e66a4b5d7438991daa7b9d2a0be3002f33e3db325a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Resume Match Checker – Terms of Use",
+    "description": "Terms for using Resume Match Checker, including heuristic results, acceptable use, user content, local exports and liability limits.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Resume Match Checker – Terms of Use",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "65de3ac464d42c7e523327934eed662b8d4f7678338d84cc30a9a5fa86a23e33",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0fcaf148377a7add8b58f0d052caa313a7b060dec05f3fc6360dbc94ddb9e5a8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Resume Match Checker – Cookie Policy",
+    "description": "Resume Match Checker does not use tracking or advertising cookies and never stores your resume or job description in cookies.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Resume Match Checker – Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c1942862eb12dc322ada3d2434fb73fde2693e10fc0362f326946f4077012c3c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:eca48dcf8730a7120c2e73b4049f2403c7b875ec84fe8247367d15a8aa335a0f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-28"
+  }
+],
+  "nav": [
+  {
+    "label": "Match checker",
+    "href": "/"
+  },
+  {
+    "label": "Keyword extractor",
+    "href": "/job-description-keyword-extractor/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#ece5d3",
+  "surface": "#fbf9f2",
+  "text": "#1d2a44",
+  "accent": "#0b6b5b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool-stage",
+    "short-answer",
+    "how-to-use",
+    "worked-example",
+    "reading-the-lists",
+    "boundary-rules",
+    "what-gets-left-out",
+    "pdf-limit",
+    "local-privacy",
+    "two-ways-to-use",
+    "honest-boundaries",
+    "closing-action"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1140,
+  "colors": {
+    "background": "#ece5d3",
+    "surface": "#fbf9f2",
+    "text": "#1d2a44",
+    "accent": "#0b6b5b",
+    "secondary": "#3a4c6e",
+    "gradient": {
+      "angle": 150,
+      "from": "#d1d6c5",
+      "to": "#a9c0af"
+    },
+    "font": "'Public Sans', 'Helvetica Neue', Arial, sans-serif",
+    "headingFont": "'Spectral', Georgia, 'Times New Roman', serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "input": "",
+    "primary": "",
+    "secondary": "",
+    "quiet": "",
+    "upload": "",
+    "select": "",
+    "slider": "",
+    "cards": "",
+    "steps": "",
+    "table": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.25
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A fraction you can recheck.",
+    "lede": "Paste a resume and a job description to see the coverage fraction, required and preferred splits and missing keywords — nothing leaves your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "variant": "首屏舞台：暖纸场自页眉连续铺下，包住题名、横贯内容宽的校对台与贴台底的状态行；题名与工具之间不放任何字、徽标或图片",
+        "children": [
+          {
+            "type": "hero",
+            "variant": "一行紧凑 Spectral 藏青题名贴内容左缘，无导语、无眉标、无徽章、无图片",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "两井校对台：左 Resume 井右 Job description 井，各井上方标签与安静导入入口，台内下缘一条主路（L",
+            "capability": "resume-match-check",
+            "motion": "报告落台时青绿高亮带在匹配词上扫过一次后静止"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "贴校对台底边的 role=status 活文本：空闲说缺什么，成功转青绿加粗，冲突与错误转深红",
+            "motion": "仅文字替换，不弹窗"
+          },
+          {
+            "type": "prose",
+            "source": "score-explained",
+            "emphasis": "lead"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "普通数字与正文同字号青绿，标题在上一句在下",
+                "source": "how-to-use"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "栏宽原创插图，12px 圆角无描边，图注小字置图下，左缘与本栏对齐",
+                "source": "how-to-use"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "variant": "三列演算账目：表头下一条 2px 墨线，偶行下压阶，词列等宽；手机重排为带标签行卡",
+        "source": "worked-example"
+      },
+      {
+        "type": "cards",
+        "variant": "无框题文行两列",
+        "source": "reading-the-lists"
+      },
+      {
+        "type": "cards",
+        "variant": "无框题文行两列，代码绘制 C++/C、Java/JavaScript 成对刻度母题",
+        "source": "boundary-rules"
+      },
+      {
+        "type": "cards",
+        "variant": "无框题文行，整组落在下压阶 #E3DBC7 上",
+        "source": "what-gets-left-out"
+      },
+      {
+        "type": "prose",
+        "source": "pdf-limit"
+      },
+      {
+        "type": "cards",
+        "variant": "无框题文行；不上传只在此说一次",
+        "source": "local-privacy"
+      },
+      {
+        "type": "cards",
+        "variant": "无框题文行两列",
+        "source": "two-ways-to-use"
+      },
+      {
+        "type": "cards",
+        "variant": "无框题文行；启发式免责在此说一次",
+        "source": "honest-boundaries"
+      },
+      {
+        "type": "prose",
+        "variant": "一段安静的收束短文",
+        "source": "remember"
+      },
+      {
+        "type": "actions",
+        "variant": "深墨收尾带横贯内容宽，唯一一条带下划线的纸色工具动词 Check a match now 指向本页 #tool，可点区"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/job-description-keyword-extractor/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台与首页同一暖纸场：题名一行、横贯内容宽的取词台与贴台底状态行",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑题名贴内容左缘",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "单井取词台：一个 Job description 井 + 可选文件导入，台内下缘 Extract keywords 唯一",
+              "capability": "jd-keyword-extractor"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴取词台底边的 role=status 活文本"
+            },
+            {
+              "type": "prose",
+              "source": "what-the-list-contains",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行两列：required 与 preferred 的判读措辞各一行",
+          "source": "extraction-rules"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行两列",
+          "source": "ways-to-use"
+        },
+        {
+          "type": "table",
+          "variant": "演算示例表：表头下 2px 墨线，偶行下压阶；手机重排为带标签行卡",
+          "source": "worked-example-extraction"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行两列",
+          "source": "editing-and-copying"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行；本地处理在此页说一次",
+          "source": "privacy-and-files"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行：症状点名、一句修法",
+          "source": "troubleshooting-lists"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行落在下压阶上",
+          "source": "honest-limits-of-keywords"
+        },
+        {
+          "type": "prose",
+          "variant": "收束短文",
+          "source": "run-extractor-again"
+        },
+        {
+          "type": "actions",
+          "variant": "深墨收尾带，唯一 Extract keywords now 下划线动词链向本页 #tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行题名落深墨短题带，纸色字",
+              "emphasis": "lead"
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "group",
+                  "span": 5,
+                  "children": [
+                    {
+                      "type": "prose",
+                      "source": "before-you-send"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "prose",
+              "source": "what-to-write-about",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行落在下压阶上",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "深墨短题带上一行纸色题名",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "documents-you-enter"
+        },
+        {
+          "type": "prose",
+          "source": "files-and-exports"
+        },
+        {
+          "type": "prose",
+          "source": "hosting-and-messages"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "深墨短题带上一行纸色题名",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "permitted-use"
+        },
+        {
+          "type": "prose",
+          "source": "understanding-results"
+        },
+        {
+          "type": "prose",
+          "source": "your-content-and-outputs"
+        },
+        {
+          "type": "prose",
+          "source": "availability-and-liability"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "深墨短题带上一行纸色题名",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "what-this-means"
+        },
+        {
+          "type": "prose",
+          "source": "browser-controls"
+        },
+        {
+          "type": "prose",
+          "source": "policy-updates"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "首屏舞台：暖纸场自页眉连续铺下，包住题名、横贯内容宽的校对台与贴台底的状态行；题名与工具之间不放任何字、徽标或图片",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行紧凑 Spectral 藏青题名贴内容左缘，无导语、无眉标、无徽章、无图片",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "两井校对台：左 Resume 井右 Job description 井，各井上方标签与安静导入入口，台内下缘一条主路（L",
+              "capability": "resume-match-check",
+              "motion": "报告落台时青绿高亮带在匹配词上扫过一次后静止"
+            },
+            {
+              "type": "statusStrip",
+              "variant": "贴校对台底边的 role=status 活文本：空闲说缺什么，成功转青绿加粗，冲突与错误转深红",
+              "motion": "仅文字替换，不弹窗"
+            },
+            {
+              "type": "prose",
+              "source": "score-explained",
+              "emphasis": "lead"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "普通数字与正文同字号青绿，标题在上一句在下",
+                  "source": "how-to-use"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "栏宽原创插图，12px 圆角无描边，图注小字置图下，左缘与本栏对齐",
+                  "source": "how-to-use"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "三列演算账目：表头下一条 2px 墨线，偶行下压阶，词列等宽；手机重排为带标签行卡",
+          "source": "worked-example"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行两列",
+          "source": "reading-the-lists"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行两列，代码绘制 C++/C、Java/JavaScript 成对刻度母题",
+          "source": "boundary-rules"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行，整组落在下压阶 #E3DBC7 上",
+          "source": "what-gets-left-out"
+        },
+        {
+          "type": "prose",
+          "source": "pdf-limit"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行；不上传只在此说一次",
+          "source": "local-privacy"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行两列",
+          "source": "two-ways-to-use"
+        },
+        {
+          "type": "cards",
+          "variant": "无框题文行；启发式免责在此说一次",
+          "source": "honest-boundaries"
+        },
+        {
+          "type": "prose",
+          "variant": "一段安静的收束短文",
+          "source": "remember"
+        },
+        {
+          "type": "actions",
+          "variant": "深墨收尾带横贯内容宽，唯一一条带下划线的纸色工具动词 Check a match now 指向本页 #tool，可点区"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "resume-match-check",
+    "title": "Resume match checker",
+    "jtbd": "Compare a pasted or locally imported resume with a pasted or locally imported job description in the browser and render a coverage report: numerator/denominator score, required vs preferred split, missing terms, highlighted matches in both",
+    "inputs": [
+      {
+        "id": "resume",
+        "kind": "text",
+        "label": "Resume",
+        "placeholder": "Paste your resume, or import a .txt, .md or .csv file",
+        "required": true,
+        "multiline": true
+      },
+      {
+        "id": "jobdescription",
+        "kind": "text",
+        "label": "Job description",
+        "placeholder": "Paste the posting, keeping its required and preferred lines",
+        "required": true,
+        "multiline": true
+      },
+      {
+        "id": "resumefile",
+        "kind": "file",
+        "label": "Import resume file",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a .txt, .md or .csv export of the resume, up to 2 MB; scanned or unreadable PDFs are named and paste is offered"
+        }
+      },
+      {
+        "id": "jobfile",
+        "kind": "file",
+        "label": "Import job description file",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a .txt, .md or .csv export of the posting, up to 2 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Coverage report",
+      "description": "A fraction such as 5/7 with the numerator and the denominator printed, a covered-terms list split into required and preferred, a missing list split the same way (it reads 'No missing keywords.' when n"
+    },
+    "acceptance": [
+      {
+        "id": "all-covered",
+        "given": {
+          "resume": "Skills: SQL, Excel, Salesforce.",
+          "jobdescription": "Requirements: SQL, Excel. Nice to have: Salesforce."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "3/3"
+          },
+          {
+            "kind": "contains",
+            "value": "No missing keywords."
+          },
+          {
+            "kind": "contains",
+            "value": "Salesforce"
+          }
+        ]
+      },
+      {
+        "id": "partial-split",
+        "given": {
+          "resume": "Experience: Zendesk, Excel, ticketing systems, escalation handling, Salesforce.",
+          "jobdescription": "Requirements: Zendesk, SQL, Excel, ticketing systems, escalation handling, Salesforce. Preferred: knowledge base writing."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "5/7"
+          },
+          {
+            "kind": "contains",
+            "value": "SQL"
+          },
+          {
+            "kind": "contains",
+            "value": "knowledge base writing"
+          },
+          {
+            "kind": "not-contains",
+            "value": "6/7"
+          },
+          {
+            "kind": "not-contains",
+            "value": "7/7"
+          }
+        ]
+      },
+      {
+        "id": "boundary-safety",
+        "given": {
+          "resume": "Skills: C, Java, JavaScript.",
+          "jobdescription": "Requirements: C++ and Java. Nice to have: C."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "2/3"
+          },
+          {
+            "kind": "contains",
+            "value": "C++"
+          },
+          {
+            "kind": "not-contains",
+            "value": "3/3"
+          }
+        ]
+      },
+      {
+        "id": "duplicates-flat",
+        "given": {
+          "resume": "Zendesk, Zendesk, Zendesk.",
+          "jobdescription": "Requirements: Zendesk, SQL."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1/2"
+          },
+          {
+            "kind": "contains",
+            "value": "SQL"
+          },
+          {
+            "kind": "not-contains",
+            "value": "2/2"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "两份文本只在访客的浏览器标签内解析与打分；不写入本地存储、cookie 或 URL，不上传，不调用任何远程服务"
+  },
+  {
+    "id": "jd-keyword-extractor",
+    "title": "Job description keyword extractor",
+    "jtbd": "Extract an editable keyword list from a pasted or locally imported job description in the browser, split into required and preferred terms, with one-tap copy — usable without a resume.",
+    "inputs": [
+      {
+        "id": "jobdescription",
+        "kind": "text",
+        "label": "Job description",
+        "placeholder": "Paste the posting, keeping its required and preferred lines",
+        "required": true,
+        "multiline": true
+      },
+      {
+        "id": "jobfile",
+        "kind": "file",
+        "label": "Import job description file",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "a .txt, .md or .csv export of the posting, up to 2 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Editable keyword list",
+      "description": "A term list split into Required and Preferred with a total count such as '3 terms'; each term removable with one control, each list and the whole list copyable in one tap; posting boilerplate (salary,"
+    },
+    "acceptance": [
+      {
+        "id": "split-list",
+        "given": {
+          "jobdescription": "Requirements: SQL, Excel. Nice to have: Salesforce."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "SQL"
+          },
+          {
+            "kind": "contains",
+            "value": "Excel"
+          },
+          {
+            "kind": "contains",
+            "value": "Salesforce"
+          },
+          {
+            "kind": "contains",
+            "value": "3 terms"
+          }
+        ]
+      },
+      {
+        "id": "boundary-terms",
+        "given": {
+          "jobdescription": "Requirements: C++ and Java. Nice to have: C."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "C++"
+          },
+          {
+            "kind": "contains",
+            "value": "Java"
+          },
+          {
+            "kind": "contains",
+            "value": "3 terms"
+          }
+        ]
+      },
+      {
+        "id": "boilerplate-out",
+        "given": {
+          "jobdescription": "We are an equal opportunity employer offering competitive salary and 401(k) matching. Requirements: Python, Docker."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Python"
+          },
+          {
+            "kind": "contains",
+            "value": "Docker"
+          },
+          {
+            "kind": "not-contains",
+            "value": "401(k)"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "职位描述只在浏览器标签内解析；词表不离开页面，复制走系统剪贴板"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Compare a pasted or locally imported resume with a pasted or locally imported job description in the browser and render a coverage report: numerator/denominator score, required vs preferred split, missing terms, highlighted matches in both texts.","Extract an editable keyword list from a pasted or locally imported job description in the browser, split into required and preferred terms, with one-tap copy — usable without a resume."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "36f77c3c4db4b7c67dd6aa4f26283b070cf0c21fea87253b790d0b82ca6b21b9",
+  "assetPlan": [
+  {
+    "path": "/images/entities/repeat-once.svg",
+    "subject": "A term you repeat five times in your resume",
+    "purpose": "",
+    "alt": "A term you repeat five times in your resume",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "repeat-once",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/boundary-cpp.svg",
+    "subject": "C++ written next to C",
+    "purpose": "",
+    "alt": "C++ written next to C",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "boundary-cpp",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/boundary-csharp.svg",
+    "subject": "C# and C++ in the same posting",
+    "purpose": "",
+    "alt": "C# and C++ in the same posting",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "boundary-csharp",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/boundary-sql.svg",
+    "subject": "SQL and NoSQL",
+    "purpose": "",
+    "alt": "SQL and NoSQL",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "boundary-sql",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/boundary-java.svg",
+    "subject": "Java and JavaScript",
+    "purpose": "",
+    "alt": "Java and JavaScript",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "boundary-java",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/alias.svg",
+    "subject": "A common alias of a skill",
+    "purpose": "",
+    "alt": "A common alias of a skill",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "alias",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/boilerplate.svg",
+    "subject": "Job-posting boilerplate",
+    "purpose": "",
+    "alt": "Job-posting boilerplate",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "boilerplate",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#ECE5D3;--surface:#FBF9F2;--text:#1D2A44;--accent:#0B6B5B;--secondary:#3A4C6E;--on-accent:#FBF9F2;--error:#8F1D2C;--quiet:#E3DBC7;--line:#A99F87;--control-edge:#8B8168;--marker:rgba(11,107,91,.16);--font-head:'Spectral',Georgia,'Times New Roman',serif;--font-body:'Public Sans','Helvetica Neue',Arial,sans-serif;--radius-desk:16px;--radius-control:9px;}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65;}\nh1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.22;letter-spacing:-0.01em;text-wrap:balance;}\na{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;}\na:hover{color:#095A4C;}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px;}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:52px;padding:0 28px;font:600 17px/1 var(--font-body);cursor:pointer;}\nbutton.ss-primary:hover{background:#095A4C;}\nbutton.ss-primary:active{background:#084D40;}\nbutton.ss-primary[aria-disabled=\"true\"]{background:#A9C6BF;color:#22463D;cursor:not-allowed;}\nbutton.ss-secondary{background:var(--surface);border:2px solid var(--text);color:var(--text);border-radius:var(--radius-control);min-height:46px;padding:0 20px;font:600 16px/1 var(--font-body);cursor:pointer;}\nbutton.ss-secondary:hover{background:var(--quiet);}\nbutton.ss-secondary:active{background:#D8CFBA;}\ninput,textarea,select{background:#F6F1E4;border:2px solid var(--control-edge);border-radius:var(--radius-control);color:var(--text);font:inherit;padding:12px 14px;}\ninput:hover,textarea:hover,select:hover{border-color:var(--text);}\ninput:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-offset:1px;}\n[aria-invalid=\"true\"],.ss-field-error{border-color:var(--error);color:var(--error);}\n.ss-mark{background:var(--marker);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;border-radius:3px;}\n[role=\"status\"]{color:var(--secondary);}\n[role=\"status\"].ok{color:var(--accent);font-weight:600;}\n[role=\"status\"].err{color:var(--error);font-weight:600;}\ntable{border-collapse:collapse;font-variant-numeric:tabular-nums;}\nth{border-bottom:2px solid var(--text);text-align:left;font-weight:600;}\ntbody tr:nth-child(even){background:var(--quiet);}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "resume-match-check",
+    "jd-keyword-extractor"
+  ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Match checker",
+        "href": "/"
+      },
+      {
+        "label": "Keyword extractor",
+        "href": "/job-description-keyword-extractor/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Resume Match Checker is an independent site, not affiliated with any applicant tracking system or job board. The score is a keyword-coverage heuristic, not an ATS verdict or a prediction of your hiring odds. Your documents are processed in your browser and never uploaded."
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Resume Match Checker – Terms of Use",
+  "description": "Terms for using Resume Match Checker, including heuristic results, acceptable use, user content, local exports and liability limits.",
+  "h1": "Terms of Use",
+  "heroText": "By using Resume Match Checker, you agree to these terms. The site provides a free browser-based comparison and keyword-extraction utility operated independently by its owner, with no sign-up and no paid subscription.",
+  "ctas": [
+    {
+      "label": "Use the checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "permitted-use",
+      "title": "Permitted use",
+      "body": "You may use the tool for personal or professional resume review and job-description analysis. Use it lawfully and only with text and files you are entitled to process."
+    },
+    {
+      "id": "understanding-results",
+      "title": "Understanding results",
+      "body": "The match score is a transparent keyword-coverage heuristic based on terms found in the supplied texts, not an applicant tracking system verdict or a measure of hiring odds. Coverage of required skills and preferred terms depends on exact wording and the published matching rules, including word boundaries and skill aliases.",
+      "items": [
+        {
+          "title": "Your judgement stays central",
+          "body": "A missing term does not prove you lack the skill, and a present term does not prove proficiency. Never add experience, credentials or achievements you cannot honestly support."
+        },
+        {
+          "title": "Boilerplate and context",
+          "body": "Job postings contain repetitive or generic language that a keyword method may treat differently from a human reader. Review missing terms and highlighted evidence in context before editing a resume."
+        }
+      ]
+    },
+    {
+      "id": "your-content-and-outputs",
+      "title": "Your content and outputs",
+      "body": "You retain ownership of the resume and job text you enter. Because processing is local, you are responsible for keeping your own source documents and deciding what to do with any TXT download or printable report you create.",
+      "items": [
+        {
+          "title": "No transfer of rights",
+          "body": "Using the site does not give the owner a licence to publish, sell or train models on your documents, and the site claims no ownership over your report."
+        },
+        {
+          "title": "Third-party job text",
+          "body": "Job descriptions may belong to employers or publishers; check the terms that apply to any posting you copy or share outside the tool."
+        }
+      ]
+    },
+    {
+      "id": "availability-and-liability",
+      "title": "Availability and liability",
+      "body": "The tool is provided as is and as available, without warranties of uninterrupted operation, complete term recognition or fitness for a particular hiring process. To the extent permitted by applicable law, the owner is not liable for indirect losses, lost opportunities or decisions made in reliance on the report.",
+      "items": [
+        {
+          "title": "No professional advice",
+          "body": "Nothing on the site is legal, employment, recruitment or career advice, and links to external resources are not endorsements."
+        },
+        {
+          "title": "Changes to the service",
+          "body": "Features may be corrected, improved or withdrawn to keep the tool reliable and private. Material changes to these terms will be reflected on this page with an updated date."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Resume Match Checker Terms of Use",
+    "url": "https://resumematchchecker.com/terms/"
+  }
+}

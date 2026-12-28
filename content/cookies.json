@@ -1,0 +1,42 @@
+{
+  "title": "Resume Match Checker – Cookie Policy",
+  "description": "Resume Match Checker does not use tracking or advertising cookies and never stores your resume or job description in cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "Resume Match Checker does not set analytics, advertising or tracking cookies. The comparison tool does not use cookies to remember your resume, job description, keyword list or match score.",
+  "ctas": [
+    {
+      "label": "Return to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-this-means",
+      "title": "What this means in practice",
+      "body": "Reloading or closing the page is not a way to retrieve an earlier comparison from a cookie jar. If you want to keep a result, download the TXT file or use the print option before clearing or closing the page."
+    },
+    {
+      "id": "browser-controls",
+      "title": "Browser controls",
+      "body": "You can block or delete cookies in your browser settings. Blocking cookies will not prevent the local comparison or the job-description extractor from running, though settings that disable JavaScript will stop browser tools from working.",
+      "items": [
+        {
+          "title": "Browser storage is different",
+          "body": "Cookies are small text files sent with site requests. This tool does not keep your documents saved between visits in cookies or in browser storage; keeping a copy is your choice through download or printing."
+        }
+      ]
+    },
+    {
+      "id": "policy-updates",
+      "title": "Policy updates",
+      "body": "If the site ever introduces a strictly necessary cookie for security or functionality, this page will explain its purpose before it is relied on. Any policy question can be sent through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Resume Match Checker Cookie Policy",
+    "url": "https://resumematchchecker.com/cookies/"
+  }
+}
