@@ -236,6 +236,20 @@ p {
   overflow: hidden;
 }
 
+.rmc-frame:has(> .rmc-output:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rmc-frame:has(> .rmc-output:empty) .rmc-inputs {
+  border-right: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rmc-frame {
+    transition: grid-template-columns 160ms ease;
+  }
+}
+
 .rmc-inputs {
   padding: 24px;
   border-right: 1px solid var(--rmc-line);
@@ -375,6 +389,12 @@ p {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.rmc-output[data-state="idle"] {
+  background: var(--rmc-surface);
+  min-height: 0;
+  padding: 24px;
 }
 
 .rmc-empty {
@@ -560,8 +580,6 @@ p {
 .rmc-sample-tag {
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--rmc-ink-soft);
 }
 
@@ -810,6 +828,16 @@ p {
 
   .site-container {
     padding: 0 16px;
+  }
+
+  .rmc-textarea {
+    min-height: 104px;
+    height: 104px;
+    overflow-y: auto;
+  }
+
+  .rmc-controls .rmc-primary {
+    width: 100%;
   }
 
   .rmc-frame {

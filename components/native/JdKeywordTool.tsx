@@ -247,9 +247,7 @@ export function JdKeywordTool({ t, samplePosting }: Props) {
                 </button>
               </div>
             </div>
-          ) : (
-            <p className="rmc-empty">{t.privacyLine}</p>
-          )}
+          ) : null}
         </div>
       </div>
 

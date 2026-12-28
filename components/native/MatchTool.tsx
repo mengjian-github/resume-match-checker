@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { matchResume, type MatchReport } from "../../lib/resume-match";
 import type { UiStrings } from "../../lib/ui-strings";
-import { formatMessage } from "../../lib/ui-strings";
 
 type Props = {
   t: UiStrings;
@@ -132,7 +131,7 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
               value={resume}
               onChange={(e) => edit(setResume, e.target.value)}
               placeholder={t.resumePlaceholder}
-              rows={8}
+              rows={6}
               spellCheck={false}
             />
             <p className="rmc-hint">{t.resumeHint}</p>
@@ -149,7 +148,7 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
               value={posting}
               onChange={(e) => edit(setPosting, e.target.value)}
               placeholder={t.postingPlaceholder}
-              rows={8}
+              rows={6}
               spellCheck={false}
             />
             <p className="rmc-hint">{t.postingHint}</p>
@@ -283,7 +282,6 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
           </div>
         </div>
       </div>
-      <span hidden>{formatMessage("", {})}</span>
     </div>
   );
 }
