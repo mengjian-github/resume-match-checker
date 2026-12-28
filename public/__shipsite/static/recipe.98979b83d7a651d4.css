@@ -1,0 +1,25 @@
+:root{--background:#ECE5D3;--surface:#FBF9F2;--text:#1D2A44;--accent:#0B6B5B;--secondary:#3A4C6E;--on-accent:#FBF9F2;--error:#8F1D2C;--quiet:#E3DBC7;--line:#A99F87;--control-edge:#8B8168;--marker:rgba(11,107,91,.16);--font-head:'Spectral',Georgia,'Times New Roman',serif;--font-body:'Public Sans','Helvetica Neue',Arial,sans-serif;--radius-desk:16px;--radius-control:9px;}
+html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65;}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.22;letter-spacing:-0.01em;text-wrap:balance;}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px;}
+a:hover{color:#095A4C;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:3px;}
+button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);min-height:52px;padding:0 28px;font:600 17px/1 var(--font-body);cursor:pointer;}
+button.ss-primary:hover{background:#095A4C;}
+button.ss-primary:active{background:#084D40;}
+button.ss-primary[aria-disabled="true"]{background:#A9C6BF;color:#22463D;cursor:not-allowed;}
+button.ss-secondary{background:var(--surface);border:2px solid var(--text);color:var(--text);border-radius:var(--radius-control);min-height:46px;padding:0 20px;font:600 16px/1 var(--font-body);cursor:pointer;}
+button.ss-secondary:hover{background:var(--quiet);}
+button.ss-secondary:active{background:#D8CFBA;}
+input,textarea,select{background:#F6F1E4;border:2px solid var(--control-edge);border-radius:var(--radius-control);color:var(--text);font:inherit;padding:12px 14px;}
+input:hover,textarea:hover,select:hover{border-color:var(--text);}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-offset:1px;}
+[aria-invalid="true"],.ss-field-error{border-color:var(--error);color:var(--error);}
+.ss-mark{background:var(--marker);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;border-radius:3px;}
+[role="status"]{color:var(--secondary);}
+[role="status"].ok{color:var(--accent);font-weight:600;}
+[role="status"].err{color:var(--error);font-weight:600;}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;}
+th{border-bottom:2px solid var(--text);text-align:left;font-weight:600;}
+tbody tr:nth-child(even){background:var(--quiet);}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}

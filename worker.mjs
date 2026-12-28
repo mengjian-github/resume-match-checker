@@ -196,12 +196,75 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// Per-isolate rate limit: at most 5 messages per visitor IP per 10 minutes.
+const contactHits = new Map();
+
+function randomId() {
+  const hex = "0123456789abcdef";
+  let out = "msg_";
+  for (let i = 0; i < 16; i++) out += hex[Math.floor(Math.random() * 16)];
+  return out;
+}
+
+async function handleContact(request, env) {
+  const origin = request.headers.get("Origin");
+  const self = new URL(request.url).origin;
+  if (origin && origin !== self) {
+    return Response.json({ ok: false, error: "bad_origin" }, { status: 403 });
+  }
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const now = Date.now();
+  const key = `${ip}:${Math.floor(now / 600000)}`;
+  const hits = (contactHits.get(key) ?? 0) + 1;
+  contactHits.set(key, hits);
+  if (contactHits.size > 500) for (const k of contactHits.keys()) contactHits.delete(k);
+  if (hits > 5) {
+    return Response.json({ ok: false, error: "rate_limited" }, { status: 429 });
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: "bad_json" }, { status: 400 });
+  }
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 300) {
+    return Response.json({ ok: false, error: "invalid_email" }, { status: 400 });
+  }
+  if (!message || message.length > 5000) {
+    return Response.json({ ok: false, error: "invalid_message" }, { status: 400 });
+  }
+  if (!env.DB) {
+    return Response.json({ ok: false, error: "storage_missing" }, { status: 503 });
+  }
+  const payload = { name: String(body?.name ?? "").slice(0, 200), email, message };
+  const row = {
+    id: randomId(),
+    path: String(body?.path ?? "/contact/").slice(0, 200),
+    payload: JSON.stringify(payload),
+    created_at: new Date().toISOString(),
+  };
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+    ).bind(row.id, row.path, row.payload, row.created_at).run();
+  } catch (err) {
+    console.error("contact_insert_failed", err);
+    return Response.json({ ok: false, error: "storage_failed" }, { status: 500 });
+  }
+  return Response.json({ ok: true, id: row.id });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname === "/api/_site/contact" && request.method === "POST") {
+      return handleContact(request, env);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
