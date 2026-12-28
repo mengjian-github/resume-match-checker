@@ -830,6 +830,12 @@ p {
     padding: 0 16px;
   }
 
+  /* main is the kit's lines grid; sit the hero on the full line at phone width
+     so its inner .site-container lines up with header/footer and body (x=16) */
+  main > section.rmc-hero {
+    grid-column: full;
+  }
+
   .rmc-textarea {
     min-height: 104px;
     height: 104px;

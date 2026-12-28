@@ -29,9 +29,9 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const here = normalize(current ?? currentPath ?? pathname);
-  const t = uiStringsFor((config as unknown as { language?: string }).language ?? "en");
+  const t = uiStringsFor(config.language ?? "en");
   const nav = Array.isArray(config.nav) ? config.nav : [];
-  const brandLogo = (config as unknown as { brandLogo?: string }).brandLogo;
+  const brandLogo = config.brandLogo;
 
   return (
     <header className="site-header" data-site-header="">
@@ -40,7 +40,7 @@ export function SiteHeader({
       </a>
       <div className="site-header-inner">
         <a className="site-brand" href="/" aria-current={here === "/" ? "page" : undefined}>
-          {brandLogo ? <img className="brand-logo" src={brandLogo} alt="" width={32} height={32} /> : null}
+          {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} /> : null}
           <span className="site-brand-name">{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={t.primaryNav}>

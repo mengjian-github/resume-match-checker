@@ -85,6 +85,7 @@ const WORD = /[A-Za-z][A-Za-z0-9+#./-]*/g;
 const PHRASES = [
   "machine learning", "data analysis", "data science", "project management",
   "product management", "customer service", "customer support", "knowledge base",
+  "ticketing systems", "escalation handling", "knowledge base writing",
   "problem solving", "rest api", "unit testing", "code review",
   "search engine optimization", "user experience", "user interface",
   "continuous integration", "customer relationship management",
@@ -156,6 +157,28 @@ function meaningfulLines(text: string): string[] {
   });
 }
 
+/** Split one physical line into labelled segments ("Requirements: A, B.
+ * Nice to have: C." -> [{label:"Requirements:",text:"A, B."},
+ * {label:"Nice to have:",text:"C."}]), so inline headings work. */
+function segmentsOf(line: string): { label: string; text: string }[] {
+  const core = LABEL_RE.source.replace(/^\^\s*/, "");
+  const re = new RegExp(`(?:^|(?<=[.;!?]))\\s*(${core})`, "gi");
+  const marks: { start: number; labelEnd: number; label: string }[] = [];
+  for (const m of line.matchAll(re)) {
+    marks.push({ start: m.index, labelEnd: m.index + m[0].length, label: m[1] });
+  }
+  const segs: { label: string; text: string }[] = [];
+  if (marks.length === 0) return [{ label: "", text: line }];
+  const pre = line.slice(0, marks[0].start);
+  if (pre.trim()) segs.push({ label: "", text: pre });
+  for (let i = 0; i < marks.length; i++) {
+    const end = i + 1 < marks.length ? marks[i + 1].start : line.length;
+    const text = line.slice(marks[i].labelEnd, end);
+    if (text.trim()) segs.push({ label: marks[i].label, text });
+  }
+  return segs;
+}
+
 /** Which list a line belongs to: required by default, preferred/nice when a
  * heading or inline marker says so. */
 function listFor(line: string, current: "required" | "preferred" | "nice"): "required" | "preferred" | "nice" {
@@ -178,19 +201,24 @@ export function extractTerms(posting: string): {
   let sawPreferredHeading = false;
 
   for (const line of lines) {
-    const headingNow = REQUIRED_HEADING.test(line) || PREFERRED_HEADING.test(line);
     if (PREFERRED_HEADING.test(line)) sawPreferredHeading = true;
     if (REQUIRED_HEADING.test(line)) sawRequiredHeading = true;
-    current = listFor(line, current);
-    // A leading list label ("Required:", "Nice to have:") is not a term.
-    const body = line.replace(LABEL_RE, "");
-    if (!body.trim()) continue;
+    for (const seg of segmentsOf(line)) {
+      if (seg.label) current = listFor(seg.label, current);
+      // Boilerplate (EEO, salary, benefits) is dropped segment by segment,
+      // so a heading in the same line still yields its terms.
+      if (BOILERPLATE.some((b) => b.test(seg.text))) continue;
+      const body = seg.text;
+      if (!body.trim()) continue;
     // Phrases first (longest first), then single words not inside a phrase.
     const covered: Array<[number, number]> = [];
     for (const phrase of [...PHRASES].sort((a, b) => b.length - a.length)) {
       const re = new RegExp(`(?<![A-Za-z])${phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`, "gi");
       let m: RegExpExecArray | null;
       while ((m = re.exec(body))) {
+        // A longer phrase already claimed this span ("knowledge base writing"
+        // covers "knowledge base"): don't extract the shorter one as its own term.
+        if (covered.some(([s, e]) => m!.index >= s && m!.index < e)) continue;
         covered.push([m.index, m.index + m[0].length]);
         const canonical = phrase;
         if (!seen.has(canonical)) {
@@ -208,8 +236,11 @@ export function extractTerms(posting: string): {
       if (!canonical) continue;
       if (!seen.has(canonical)) {
         seen.add(canonical);
-        ordered.push({ canonical, term: last[0], list: current });
+        // Display the posting's own casing without trailing punctuation:
+        // canonicalOf strips it for matching, the label should too.
+        ordered.push({ canonical, term: last[0].replace(/[.,;:!?"')]+$/, ""), list: current });
       }
+    }
     }
   }
 
