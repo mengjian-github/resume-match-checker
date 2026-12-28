@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { matchResume, type MatchReport } from "../../lib/resume-match";
 import type { UiStrings } from "../../lib/ui-strings";
+import { formatMessage } from "../../lib/ui-strings";
 
 type Props = {
   t: UiStrings;
@@ -52,6 +53,7 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
   const [report, setReport] = useState<MatchReport | null>(null);
   const [state, setState] = useState<"idle" | "working" | "success">("idle");
   const [copied, setCopied] = useState(false);
+  const [fileError, setFileError] = useState("");
   const resumeRef = useRef<HTMLTextAreaElement>(null);
   const postingRef = useRef<HTMLTextAreaElement>(null);
 
@@ -110,6 +112,23 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
     }
   }
 
+  async function readFile(control: HTMLInputElement, setter: (v: string) => void) {
+    const files = control.files;
+    control.value = "";
+    if (!files || !files.length) return;
+    const file = files[0];
+    if (file.size > 2 * 1024 * 1024) {
+      setFileError(formatMessage(t.fileTooLarge, { limit: "2 MB" }));
+      return;
+    }
+    try {
+      setter(await file.text());
+      setFileError("");
+    } catch {
+      setFileError(formatMessage(t.fileTooLarge, { limit: "2 MB" }));
+    }
+  }
+
   return (
     <div
       className="rmc"
@@ -135,6 +154,20 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
               spellCheck={false}
             />
             <p className="rmc-hint">{t.resumeHint}</p>
+            <label className="rmc-file-label" htmlFor="rmc-resume-file">
+              <input
+                id="rmc-resume-file"
+                type="file"
+                className="rmc-file"
+                data-tool-input="resumefile"
+                accept=".txt,.md,.markdown,.csv,text/plain"
+                onChange={(e) => void readFile(e.target, setResume)}
+              />
+              <span className="rmc-file-text">{t.fileLabel}</span>
+            </label>
+            {fileError ? (
+              <p className="rmc-file-error" role="status">{fileError}</p>
+            ) : null}
           </div>
           <div className="rmc-field">
             <label htmlFor="rmc-posting" className="rmc-field-label">
@@ -152,12 +185,24 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
               spellCheck={false}
             />
             <p className="rmc-hint">{t.postingHint}</p>
+            <label className="rmc-file-label" htmlFor="rmc-posting-file">
+              <input
+                id="rmc-posting-file"
+                type="file"
+                className="rmc-file"
+                data-tool-input="jobfile"
+                accept=".txt,.md,.markdown,.csv,text/plain"
+                onChange={(e) => void readFile(e.target, setPosting)}
+              />
+              <span className="rmc-file-text">{t.fileLabel}</span>
+            </label>
           </div>
           <div className="rmc-controls">
             <button
               type="button"
               className="rmc-primary"
               data-rmc-run=""
+              data-jtbd-action=""
               aria-disabled={ready ? undefined : "true"}
               onClick={run}
             >

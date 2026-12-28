@@ -67,6 +67,8 @@ const primary = {
   listCopied: "List copied",
   keywordCount: "{count} keywords",
   keywordCountOne: "1 keyword",
+  fileLabel: "Choose a file (.txt, .md or .csv)",
+  fileTooLarge: "That file is over {limit} — paste the text instead.",
   // Contact
   contactName: "Your name",
   contactEmail: "Email for the reply",

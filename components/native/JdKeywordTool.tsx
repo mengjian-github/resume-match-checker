@@ -33,6 +33,7 @@ export function JdKeywordTool({ t, samplePosting }: Props) {
   const [newTerm, setNewTerm] = useState("");
   const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(false);
+  const [fileError, setFileError] = useState("");
   const postingRef = useRef<HTMLTextAreaElement>(null);
 
   const ready = posting.trim().length > 0;
@@ -103,6 +104,23 @@ export function JdKeywordTool({ t, samplePosting }: Props) {
     setCopied(false);
   }
 
+  async function readFile(control: HTMLInputElement) {
+    const files = control.files;
+    control.value = "";
+    if (!files || !files.length) return;
+    const file = files[0];
+    if (file.size > 2 * 1024 * 1024) {
+      setFileError(formatMessage(t.fileTooLarge, { limit: "2 MB" }));
+      return;
+    }
+    try {
+      editPosting(await file.text());
+      setFileError("");
+    } catch {
+      setFileError(formatMessage(t.fileTooLarge, { limit: "2 MB" }));
+    }
+  }
+
   async function copyList() {
     if (!terms) return;
     try {
@@ -157,12 +175,27 @@ export function JdKeywordTool({ t, samplePosting }: Props) {
               spellCheck={false}
             />
             <p className="rmc-hint">{t.postingHint}</p>
+            <label className="rmc-file-label" htmlFor="jd-posting-file">
+              <input
+                id="jd-posting-file"
+                type="file"
+                className="rmc-file"
+                data-tool-input="jobfile"
+                accept=".txt,.md,.markdown,.csv,text/plain"
+                onChange={(e) => void readFile(e.target)}
+              />
+              <span className="rmc-file-text">{t.fileLabel}</span>
+            </label>
+            {fileError ? (
+              <p className="rmc-file-error" role="status">{fileError}</p>
+            ) : null}
           </div>
           <div className="rmc-controls">
             <button
               type="button"
               className="rmc-primary"
               data-jd-run=""
+              data-jtbd-action=""
               aria-disabled={ready ? undefined : "true"}
               onClick={run}
             >
