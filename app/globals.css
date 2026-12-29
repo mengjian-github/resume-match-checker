@@ -637,8 +637,6 @@ p {
   background: #fffdf7;
   border: 1px solid var(--rmc-line);
   border-radius: 8px;
-  max-height: 220px;
-  overflow: auto;
 }
 
 .rmc-sample-score {
