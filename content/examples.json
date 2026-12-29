@@ -2,7 +2,7 @@
   "title": "Tailored Resume Examples: Before & After with Match Checks",
   "description": "Work through a real tailored resume example: what to change honestly for a job description, what never to add, and how to verify each edit with a match check.",
   "h1": "Tailored resume examples: what changes and what stays out",
-  "heroText": "Good tailored resume examples do not borrow an employer's vocabulary and hope nobody checks. They name real work in the employer's terms, leave unsupported claims out, and verify the result with evidence you can inspect. Work through the complete operations-analyst example below, reproduce its before-and-after scores in the [Resume Match Checker](/), and follow the same editing discipline on your own application.",
+  "heroText": "These tailored resume examples follow one operations assistant through a small revision. Compare both drafts with the same short posting. You can reproduce the change from 2/6 to 4/6 and see why two skills stay missing.",
   "ctas": [
     {
       "label": "Open the Resume Match Checker",
@@ -17,38 +17,149 @@
   "sections": [
     {
       "id": "what-the-example-changed",
-      "title": "What the worked example changes, and what it leaves alone",
-      "body": "The worked edit changes one bullet in the candidate's experience section. It replaces “Prepared monthly reporting packs and presented findings to department leads.” with “Produced recurring reporting packs and led stakeholder communication with department leads to agree follow-up actions.” The candidate already prepared regular reports and discussed them with leaders, so the revision makes that existing work explicit in the posting's language: recurring reporting and stakeholder communication. It does not create a new responsibility.\n\nEverything else in the resume stays unchanged. The profile, skills line, SQL work, reconciliation bullet, other duties, education, and contact details are not padded to chase a higher result. In particular, the revision deliberately leaves lookups and billing unmatched because neither appears as experience in the source resume. It also leaves forecasting, process automation, variance analysis, Power BI, Python, Tableau, and workforce planning untouched.\n\nIn a recorded run of the checker, the original pair produced 25%, shown as 6/24 in the weighted coverage fraction. After replacing only that bullet, the same posting produced 41.7%, shown as 10/24. The resume earned those additional points by matching two more required terms, not by repeating keywords or adding claims.\n\nYou can reproduce the pair. Open the home-page checker, paste the complete resume and complete job description below into their respective fields, and run the check. Record the displayed fraction and missing terms. Then replace only the before bullet with the after bullet shown in the first edit section and run the check again. Keep both documents otherwise intact, including the headings. Editing either input invalidates the previous result and its exports, so always inspect a fresh run rather than comparing a new resume with an old report."
+      "title": "One job, the same work and a clearer description",
+      "body": "An operations assistant retrieves orders, compares two records and sends a summary each Friday. The first draft tells a reader exactly that. A vacancy describes part of this work as reporting and reconciliation. Should the assistant use those words too? The answer depends on what happened between opening the records and sending the summary.",
+      "items": [
+        {
+          "title": "What the assistant can confirm",
+          "body": "In this fictional example the assistant personally retrieved orders with SQL, compared the invoice register with the service log in Excel and investigated the differences. A team lead received the unresolved items each Friday. The assistant can explain the sources, the checks and the handoff."
+        },
+        {
+          "title": "What nobody has established",
+          "body": "Nothing in the example says the assistant built a Tableau dashboard, wrote a Python script, approved payments or reduced errors by a particular amount. A request for one of those skills in a posting would raise a question. It would give the assistant no new experience to claim."
+        },
+        {
+          "title": "What the exercise tests",
+          "body": "Most tailored resume examples show only the final bullet. Here you can compare the original language, the new wording and the report each one produces. The counts describe the text you entered. They do not evaluate how well a person did the work."
+        }
+      ]
     },
     {
       "id": "full-editable-input",
-      "title": "Full editable input: the resume and job description",
-      "body": "These are the complete inputs used for the run. Both are plain text, so there is no file to download or convert. Paste the first block into the resume field and the second into the job description field. When you move on to your own application, edit these blocks in place or replace them entirely.\n\nResume to paste:\n\nJordan Ellis\nOperations Analyst | jordan.ellis@example.com\n\nProfile\nOperations analyst supporting service teams through structured review of operational data, reconciliations, and clear written reports. Comfortable working with detailed records and explaining findings to non-technical colleagues.\n\nExperience\nOperations Analyst, Northline Services\n- Extract operational data using SQL and maintain monthly tracking workbooks in Excel for service teams.\n- Completed data reconciliation between the service ledger and finance records, investigating mismatches and documenting resolutions.\n- Prepared monthly reporting packs and presented findings to department leads.\n- Tracked weekly service volumes and noted unusual shifts for team leads.\n\nOperations Assistant, Alder & Finch\n- Maintained spreadsheet trackers for open customer requests and checked weekly totals against source records.\n- Wrote plain-language summaries of team performance for internal meetings.\n- Helped colleagues locate discrepancies in operational records and followed up with the teams responsible.\n\nEducation\nBSc Business Administration\n\nSkills\nSQL, Excel, data reconciliation, spreadsheet reporting\n\nJob description to paste:\n\nOperations Analyst\n\nAbout the role\nWe are hiring an Operations Analyst to help our service team understand performance, investigate exceptions, and improve internal processes.\n\nRequired qualifications\n- SQL\n- Excel\n- Data reconciliation\n- Recurring reporting\n- Stakeholder communication\n- Lookups\n- Billing\n- Forecasting\n- Process automation\n- Variance analysis\n\nPreferred qualifications\n- Power BI\n- Python\n- Tableau\n- Workforce planning\n\nWorking arrangements\nThis is a full-time position based in our regional office, with a mix of office and home working."
+      "title": "Copy these inputs into the checker",
+      "body": "Use the same two-line posting for both runs. Copy only the text below each heading, leaving out the heading itself. Keep the colon beside each label. Use a new line between the required and preferred groups. The simple posting is deliberately short so you can count every term without guessing what was extracted."
+    },
+    {
+      "id": "posting-text",
+      "title": "Job description for both runs",
+      "body": "Required: SQL, Excel, reporting, reconciliation\nPreferred: Tableau, Python"
+    },
+    {
+      "id": "original-text",
+      "title": "First resume excerpt",
+      "body": "Used SQL to retrieve orders. Compared the invoice register with the service log in Excel and traced the differences. Sent a summary of unresolved items to the team lead each Friday."
+    },
+    {
+      "id": "revised-text",
+      "title": "Revised resume excerpt",
+      "body": "Used SQL to retrieve orders for weekly reporting. Traced differences during reconciliation of the invoice register and service log in Excel. Sent the team lead a summary of unresolved items each Friday."
+    },
+    {
+      "id": "repeat-test",
+      "title": "Check the two excerpts separately",
+      "items": [
+        {
+          "title": "First result",
+          "body": "The matched terms are SQL and Excel. Reporting and reconciliation remain missing from the required group. Tableau and Python remain missing from the preferred group. You should see 2/6, rounded to 33% on screen."
+        },
+        {
+          "title": "Revised result",
+          "body": "Reporting and reconciliation join SQL and Excel. The two preferred terms remain missing. You should see 4/6, rounded to 67%. No additional tools, employers, dates or numerical achievements were introduced."
+        },
+        {
+          "title": "What to compare in the files",
+          "body": "The downloaded text gives the fraction, the missing groups and the terms that matched. The new report has two more matched terms and no missing required skills for this short posting. Keep the original excerpts alongside the files if you need to explain the change later."
+        }
+      ],
+      "body": "Open the [Resume Match Checker](/) and paste the job description once. Put the first excerpt into the resume field and run the comparison. Save the report before replacing the resume with the revised excerpt. Keep the job description untouched. The two reports should have the same denominator. If either total differs from six, check that you did not include an instruction or a heading in the posting."
     },
     {
       "id": "evidence-supported-edit",
-      "title": "Before and after one: use words the work already supports",
-      "body": "Start with a requirement that describes work you actually do, then ask why your existing wording fails to make that fact obvious. Here, the posting asks for recurring reporting. The resume says monthly reporting packs, which is a concrete form of recurring work, but the exact phrase is absent. The posting also asks for stakeholder communication. The candidate presented findings to department leads, which is real stakeholder communication in context, yet the resume only describes the activity without naming the capability.\n\nThe edit works at the level of the bullet, where a reader can see what happened:\n\nBefore: Prepared monthly reporting packs and presented findings to department leads.\n\nAfter: Produced recurring reporting packs and led stakeholder communication with department leads to agree follow-up actions.\n\nThe after version is not merely synonym-swapping. “Monthly” becomes the broader and accurate “recurring” because the surrounding experience describes an ongoing schedule, not a single one-off report. “Presented findings” becomes a specific form of communication with named department leads, and the follow-up clause states what the conversation was for. If a candidate only sent a file once and never discussed it, that fuller wording would overstate the work. Tailoring begins with testing the proposed sentence against what you could comfortably explain in detail.\n\nA bare skills line is the weakest proof. Adding “recurring reporting, stakeholder communication” to the skills list might introduce phrases, but it tells the reader nothing about where you used them, who relied on them, or how often. It also separates the label from the story that could substantiate it. Prefer the bullet because it preserves the evidence next to the term. Use a skills list for tools and compact capabilities that do not need a full narrative, not as a dumping ground for phrases copied from a missing-keyword list.\n\nNatural language matters too. Do not write a sentence whose only purpose is to contain an exact string. Read the revised bullet aloud and ask whether it still sounds like something you would say about your job. The best version often needs a small adjustment after the first draft, provided both the meaning and the posting's terminology survive."
+      "title": "What makes each revision defensible?",
+      "body": "A pair of tailored resume examples is useful when you can check the reasoning behind each word. Consider three small choices in this revision. They are independent. You may find that only one fits a different job you have held.",
+      "items": [
+        {
+          "title": "From a Friday summary to weekly reporting",
+          "body": "The assistant prepared an account of unresolved items and sent it every Friday. Calling that work weekly reporting supplies a recognizable name for the task and leaves the recipient and timing visible. Someone who only forwarded an existing file should describe the forwarding or distribution work instead."
+        },
+        {
+          "title": "From comparing records to reconciliation",
+          "body": "The assistant compared two sources and traced differences. The revised wording keeps the sources, the tool and the unresolved items in view. It does not claim that every mismatch was resolved or that the assistant had authority to sign off on a balance. If you only copied two columns into a workbook, describe that preparation."
+        },
+        {
+          "title": "Keep the handoff intact",
+          "body": "The recipient remains the team lead. It would be easy to turn this into a claim about presenting findings to executives. That might sound relevant to another vacancy, but the example gives no evidence for that audience. A specific handoff is a better detail to keep."
+        }
+      ]
+    },
+    {
+      "id": "second-version",
+      "title": "A shorter version for a crowded page",
+      "items": [
+        {
+          "title": "When the reader needs the method",
+          "body": "Put the two source records close together. A manager looking for experience comparing systems can see what you checked without reconstructing the task from a list of software names. Be ready to explain one type of difference you encountered."
+        },
+        {
+          "title": "When the reader needs the outcome",
+          "body": "Start with the Friday summary and explain who used it. A colleague can ask what happened next. If you have no record of later decisions, stop at the handoff. The sentence is already specific enough to support a conversation."
+        }
+      ],
+      "body": "You may prefer to leave the task in plain language. “Used SQL to retrieve weekly orders and compared the invoice register with the service log in Excel” preserves much of the work in a single sentence. It does not explain the investigation or the recipient. If the role focuses on resolving discrepancies, keep the second sentence instead of cutting the part that matters."
     },
     {
       "id": "unsupported-requirements",
-      "title": "Before and after two: leave lookups and billing unmatched",
-      "body": "The second kind of missing term has a completely different remedy: none. Lookups and billing are required in this posting, but the resume gives no evidence that Jordan performed either. There are no customer-record lookups described, no billing tasks, and no nearby duty that can honestly be stretched to imply them. They therefore remain in the missing-keyword list after the edit.\n\nThat is the deliberate result, not an oversight. A keyword gap is a question about fit, not an instruction to invent. Do not respond by placing “lookups” or “billing” in the skills line, relabelling an unrelated reconciliation task as billing work, or writing a broad duty that suggests familiarity you cannot demonstrate. Those moves may change a text match while making the resume less truthful. This page never coaches adding experience for the sake of coverage.\n\nUse three honest questions when you face a missing requirement. First, have I done this work under a different name? If so, find the real example elsewhere in your history and describe it specifically; the evidence comes first and the term follows. Second, have I only studied or observed it? Keep that distinction clear rather than presenting adjacent familiarity as job experience. Third, is it genuinely unfamiliar? Leave it unmatched for now and decide whether the gap matters enough to learn, address in another honest application document, or accept when applying.\n\nThe remaining unmatched requirements in the after version serve the same function. Forecasting, process automation, and variance analysis may be learnable gaps or evidence of a genuinely different background. Power BI and Python are preferred rather than required here, so their absence can be read with that context. Tableau and workforce planning belong in the same preferred group. A shorter missing list is not automatically a better application; the missing list is useful precisely because it preserves the difference between what you can prove and what you cannot."
+      "title": "Why the final report still has two gaps",
+      "body": "The strongest part of these tailored resume examples may be the two terms that remain absent. A candidate with no experience in a tool should leave that experience unclaimed. A reviewer can decide how much a preference matters. A sentence that implies an unfamiliar skill creates a much harder problem at interview.",
+      "items": [
+        {
+          "title": "Tableau",
+          "body": "The assistant used Excel for the task. A teammate might have published a dashboard from the same information, but that would not establish who built the dashboard or maintained the connection. Only add a separate Tableau example if you can name what you personally built or changed."
+        },
+        {
+          "title": "Python",
+          "body": "Writing a SQL query does not establish that the assistant used Python. If the assistant completed a separate Python course, it could be appropriate to describe the actual coursework in an education section. Check the project and dates first. Do not attach classroom experience to the employer in this example."
+        },
+        {
+          "title": "When a requirement is essential",
+          "body": "If a different vacancy puts Python under Required, the underlying experience stays the same. The missing term has a different consequence for your review. Decide whether to ask about the expected level or seek a better match. There is no honest wording trick that supplies an absent skill."
+        }
+      ]
     },
     {
       "id": "read-the-match-result",
-      "title": "Verify each edit with the match checker",
-      "body": "Run a check before editing, after each coherent pass, and again after your final wording change. The useful result is not just the percentage. Read the required list, preferred list, fraction, and missing-keyword list together.\n\nRequired terms come from must-have language in the posting. Preferred terms come from bonus or nice-to-have language. The checker gives required terms more weight than preferred ones: in this example's denominator, each required term contributes weight 2 when covered and each preferred term contributes weight 1. That is why the denominator is 24 for the complete posting: ten required terms contribute twenty and four preferred terms contribute four. The numerator is the weight of the terms your resume covers. So 6/24 means six units of covered weight out of twenty-four available, while 10/24 shows exactly what changed without pretending to be a hiring score.\n\nBecause the denominator belongs to the posting, ordinary edits to the resume leave it steady. When you change the job description text itself, however, expect the keyword extraction and denominator to change too. Comparing percentages from two different postings or two differently edited posting inputs can mislead you; compare the covered and missing terms as well.\n\nThe missing-keyword list is your next work queue. For each entry, open the posting and read the original sentence around it. A phrase in a preferred section deserves a different decision from one in a mandatory list. Then search your own history before searching your resume: you may have evidence in an older role that the current draft omitted, or you may find that the term really does not belong in your document. After an edit, verify not only that the term disappeared from missing keywords but that you can point to the bullet carrying it.\n\nThe honest boundary is that this is a transparent heuristic keyword count. It is not an ATS verdict, does not test whether your experience is true, and cannot predict whether you will be hired. It compares text under stated matching rules; it does not reconstruct an employer's screening workflow or make a judgement about a person."
+      "title": "Read the fraction before comparing percentages",
+      "body": "These tailored resume examples use four required terms and two preferred terms. The checker counts each distinct term once. The denominator is therefore six. Each extra match adds one to the numerator, whichever group contains the term. Two matched terms divided by six gives a third. Four divided by six gives two thirds. The whole percentages on the screen are rounded, while the fractions preserve the underlying counts.",
+      "items": [
+        {
+          "title": "Keep the comparison fair",
+          "body": "Add invoices to the required line and rerun the revised excerpt. The report now reads 4/7 because the new plural term has joined the posting. The resume contains the singular word invoice. The lower percentage reflects a change in the question you asked."
+        },
+        {
+          "title": "Verify the meaning",
+          "body": "A person who wrote “Never used SQL” could still match the term SQL. This simple counterexample shows why even complete word coverage can be misleading. Read each match in the surrounding sentence before using the report to revise anything."
+        }
+      ]
     },
     {
       "id": "refine-keyword-list",
-      "title": "Next step: clean the keyword list, then check again",
-      "body": "Sometimes the problem is not the resume but a noisy starting list from a long posting. Use the [job description keyword extractor](/job-description-keyword-extractor/) when you want to inspect and edit those terms before tailoring. It separates required and preferred language and gives you an editable list without requiring your resume.\n\nPrune with care. Remove entries that survived extraction but only reflect company background, office perks, or vague business prose. Keep terms that describe the work, and keep the posting's exact phrase when it is the clearest name for something you know. If two entries are close variants, choose the wording the employer uses in its main requirements rather than checking both and treating them as separate qualifications.\n\nDo not remove a genuine requirement merely to make the score rise. Deleting “billing” because you cannot evidence it hides the very gap the original run helped you see. Pruning is for cleaning the measurement instrument, not for rewriting the job to fit the applicant.\n\nTo bring the edited list back for a fresh match check, copy it into a separate working document with its Required and Preferred headings and structure intact. Keep your original posting unchanged for reference. Then paste the cleaned version into the job description field in the checker and run a new comparison. Label or save any exported report as relating to the edited list, because its score now answers “How well does my resume cover these selected terms?” rather than “How well does it cover the untouched posting?” That distinction keeps later comparisons honest."
+      "title": "Make a working list for a longer advertisement",
+      "body": "A real posting can contain broad language about culture, services or customers. The [job description keyword extractor](/job-description-keyword-extractor/) gives you a separate list you can edit. Use a copy for notes and keep the advertisement intact. Changing the separate list does not change what the comparison form reads.",
+      "items": [
+        {
+          "title": "Label the evidence",
+          "body": "Beside each important phrase, write a project, duty or course you can discuss. Mark items you need to check. Put an honest gap in its own column. You can use the same labels for several tailored resume examples without importing facts from one role into another."
+        },
+        {
+          "title": "Record your decisions",
+          "body": "If you choose to leave a term out, write a short reason in your own notes. “Already covered in the project section” and “I have only observed this work” call for different choices. That small record helps if you return to the application after a few days."
+        }
+      ]
     },
     {
       "id": "failure-and-troubleshooting",
-      "title": "Failure modes and troubleshooting",
-      "body": "A surprising result is often easier to understand once you separate matching mechanics from evidence quality. Work through the common cases below before making another edit.",
+      "title": "When your results differ from these examples",
+      "body": "Reproduce both tailored resume examples before adding a complete resume or a longer vacancy. A full document may contain relevant terms in its education or skills section. Once you add those sections, the counts can change for legitimate reasons.",
       "items": [
         {
           "title": "Repeating a term earns nothing",
@@ -70,12 +181,44 @@
           "title": "A higher result still cannot rank or explain an application",
           "body": "The result cannot tell you where you stand against other applicants, why a previous application received no reply, or whether a particular gap will be waived. It also cannot decide that one well-evidenced bullet is more persuasive than three thin ones. Use it to verify coverage changes and preserve honesty; use your own judgement, and where you have it a trusted reader's feedback, to judge clarity and relevance."
         }
+      ],
+      "steps": [
+        {
+          "title": "Check the input boundaries",
+          "body": "Copy just the two posting lines into the job description box. A word such as example or excerpt can become a term if you include a heading. Leave instructional text out of the comparison."
+        },
+        {
+          "title": "Check the preferred label",
+          "body": "Keep Tableau and Python beside Preferred on the same line. If you put the heading above them, the tool may group both with the required terms. Use the posting itself to confirm which skills the employer calls optional."
+        },
+        {
+          "title": "Check for a duplicate",
+          "body": "Copying SQL several times into the resume will not turn one match into several. Look for a new piece of evidence instead of repeating the same tool name."
+        },
+        {
+          "title": "Save before replacing",
+          "body": "Editing the resume clears the previous report. Download the first result before making the switch. Add a local filename that identifies the draft without exposing the applicant's personal details."
+        },
+        {
+          "title": "Resolve a disagreement",
+          "body": "If the checker misses a genuine example, read the original phrase and compare the spelling and number of the words. A sentence that is clear and accurate can be worth keeping even when the automated count misses it."
+        }
       ]
     },
     {
       "id": "try-your-own-documents",
-      "title": "Hand off the sample for your own application",
-      "body": "Once you have reproduced the example, swap both blocks for your own documents. Start with your most complete, truthful resume rather than a version already stripped down for another employer. Paste the untouched posting beside it, run the check, and work through missing terms in passes: evidence already present but poorly named, evidence in an older role that may be relevant to include, and genuine gaps that stay missing. Re-run after each pass so you can see which wording changes actually altered coverage.\n\nKeep one copy of the unedited resume for reference. That makes it easier to spot accidental additions and to compare a tailored bullet with its original meaning. Before sending an application, read the edited sections away from the score and ask a simpler question: could I explain every revised claim with a specific example, and does the document still sound like me?\n\nWhen the next posting arrives, begin again with its own text rather than carrying over the last employer's keyword list. You can use the [keyword extractor](/job-description-keyword-extractor/) to prepare a clean list for that new posting, then return to the [Resume Match Checker](/) to test your resume against it. For this worked example, the check you just ran is enough; for your own application, the fresh pair is the starting point."
+      "title": "Apply the method to one line of your own",
+      "body": "Use these tailored resume examples as an editing exercise. Pick a vacancy, choose one task and write a plain account of what you did. Check the language against a real deliverable or a responsibility you can explain. Only then try a more specific description.",
+      "items": [
+        {
+          "title": "Keep the posting fixed",
+          "body": "Use the [keyword extractor](/job-description-keyword-extractor/) for a first pass and the [Resume Match Checker](/) for a direct comparison. Save both reports. Write one sentence explaining which fact became easier to find after your edit."
+        },
+        {
+          "title": "Read the final line without a score",
+          "body": "Ask a colleague what they think you did. If they credit you with a responsibility you did not have, revise the wording. If their description agrees with your own account, you have a useful line even if several preferred terms remain missing."
+        }
+      ]
     }
   ]
 }

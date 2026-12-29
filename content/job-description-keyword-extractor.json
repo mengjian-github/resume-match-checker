@@ -2,7 +2,7 @@
   "title": "Job Description Keyword Extractor – Resume Match Checker",
   "description": "Job description keyword extractor that pulls required and preferred skills into an editable list. Copy terms in one tap and tailor your resume with honest evidence.",
   "h1": "Job Description Keyword Extractor",
-  "heroText": "This job description keyword extractor turns a pasted posting into an editable list split into required and preferred terms, with one-tap copy and no resume needed. Prune the list to the role-specific skills and phrases you want to work from, then take them into your notes, or open the full [Resume Match Checker](/) when you are ready to test your resume against the posting and review its missing keywords.",
+  "heroText": "Paste one posting into the job description keyword extractor. Review the terms, remove words that do not describe the role and add anything important the tool missed. Copy or download the list without entering a resume.",
   "ctas": [
     {
       "label": "Extract job description keywords",
@@ -18,202 +18,202 @@
   "sections": [
     {
       "id": "what-the-list-contains",
-      "title": "Required and preferred terms",
-      "body": "A posting rarely states everything with equal weight. The extractor separates explicit must-have language from wish-list wording, and keeps meaningful multiword phrases beside single skills so the list reads like a brief on the job.",
+      "title": "Begin with a useful question about the vacancy",
+      "body": "Which parts of your experience would you need to demonstrate to someone hiring for this role? A long posting can bury the answer among company information, benefits and repeated language. The job description keyword extractor gives you a first reading list. Your task is to turn it into a short set of questions about the work. Keep the original posting open while you do this.",
       "items": [
         {
-          "title": "Required terms",
-          "body": "Terms tied to wording such as required qualifications, must have, minimum experience, or core responsibilities. They reflect what the employer presents as non-negotiable for someone entering the role."
+          "title": "Required",
+          "body": "The form uses this group for terms it reads as requirements and for terms it cannot place elsewhere. A heading, a descriptive adjective or a word from the introduction can land here. Before treating the item as essential, find the sentence that explains what the employer expects."
         },
         {
-          "title": "Preferred terms",
-          "body": "Terms near labels such as preferred, nice to have, bonus, or a plus. They describe advantages the team would welcome rather than conditions every applicant is expected to meet on day one."
+          "title": "Preferred",
+          "body": "This group can capture terms written beside a label such as Preferred. A posting that puts its heading on a separate line may give you all the terms in the first group. An empty preferred group is a reason to check the original formatting. It cannot establish that the employer has no preferences."
         },
         {
-          "title": "Phrases as well as tools",
-          "body": "Short compounds like stakeholder management, incident response, or accounts payable carry more meaning than a lone noun, so related wording stays grouped instead of being shredded into disconnected fragments."
+          "title": "Items worth removing",
+          "body": "The built-in example produces words such as recurring, trust and numbers alongside Excel and SQL. They contribute to the sentence in the advertisement but may tell you little when taken separately. Decide whether a word names a tool, activity or condition you need to investigate before keeping it."
         }
       ]
     },
     {
       "id": "extraction-rules",
-      "title": "How job description keywords are filtered",
-      "body": "Raw word counts make poor reading lists because job ads repeat themselves and recycle stock corporate prose. Four cleanup rules narrow the output to terms worth checking against your own background and experience.",
+      "title": "How the text becomes a list",
+      "body": "The job description keyword extractor works with patterns in the text it receives. It can group a familiar phrase, omit a common word or recognize an alternate spelling. It has no access to the manager who wrote the advertisement. Use these short experiments to understand what a particular result can and cannot tell you.",
       "steps": [
         {
-          "title": "Merge repeats and close variants",
-          "body": "A requirement mentioned in the summary, again in the duties list, and once more under qualifications still enters the result once. Common skill aliases are recognised where they point to the same capability, so shorthand and full names do not crowd your reading list as unrelated entries. For example, a posting that writes a tool's abbreviation in one paragraph and its full name in another should give you one clear line to think about, not two nearly identical tasks to track."
+          "title": "Repeat a term",
+          "body": "Put SQL twice on the same requirement line. Expect one entry for that term. Repetition in an advertisement might tell a human reader something about emphasis, but the list is designed to give you one place to review the term. Keep a note if it appears in several different responsibilities."
         },
         {
-          "title": "Keep word boundaries intact",
-          "body": "Short skill names are matched at real word boundaries rather than as loose substrings inside longer words. SQL is not pulled out of the middle of NoSQL, Java is not counted inside JavaScript, and punctuation-bearing names such as C++ and C# keep their symbols instead of collapsing into a bare letter. This matters most for short acronyms, where a stray three-letter sequence inside an ordinary verb or company name would otherwise create a skill the posting never asked for."
+          "title": "Compare a phrase with its parts",
+          "body": "A phrase such as knowledge base writing can survive as a single entry. Other expressions may break into smaller words. When a phrase matters, copy the original sentence into your notes first. Two isolated nouns might describe one task that would be hard to recognize from the separate entries."
         },
         {
-          "title": "Drop boilerplate and filler",
-          "body": "Equal-opportunity paragraphs, office perk lists, generic benefits copy, and stock company introductions produce words like inclusive, dynamic, or generous that say very little about daily work. Filtering strips away that recruitment wrapper before the list reaches you. A hiring team may spend two paragraphs describing its culture and only four sentences describing the actual craft; cleaning removes the culture padding so the craft sentences stand out clearly on their own merits."
+          "title": "Try two kinds of heading",
+          "body": "Put “Required: SQL” on the first line and “Preferred: Python” on the second. Then move the headings onto lines of their own and remove the colons. Look at the group containing Python in each result. This is a useful check if the advertisement came from a page with large headings above lists."
         },
         {
-          "title": "Favour substance over frequency",
-          "body": "Repeating a buzzword eight times in one advertisement does not multiply its importance or pad the result with duplicates. Candidate terms are chosen for how specifically they describe a skill, tool, or task, not for how often a recruiter reached for the same phrase while writing the ad. That restraint is especially useful on longer postings where the opening paragraph sells the company's mission and only the final section names concrete technologies or methods."
+          "title": "Check a repeated name",
+          "body": "A shorter spelling such as Postgres and a longer one such as PostgreSQL can refer to the same database. The tool knows some variants. Keep the name that accurately describes the product you used. When a short form could mean several things in your field, confirm the meaning in the posting before merging entries."
         }
       ]
     },
     {
       "id": "ways-to-use",
-      "title": "Ways to use an extracted list",
-      "body": "You do not need a resume in the box to get value from job description keywords. Treated as a compact brief on what an employer says it wants, a clean list supports four practical tasks during a search.",
+      "title": "Give each term a place in your preparation",
+      "body": "Use the job description keyword extractor to start a worksheet with four columns. In the first put the term, in the second the exact responsibility it came from, in the third your evidence and in the fourth a decision. The decision can be to revise a sentence, keep an existing example, ask a question or leave the item unmatched.",
       "steps": [
         {
-          "title": "Tailor without inventing experience",
-          "body": "Read each term and mark only the ones you can back up with real work, personal projects, or structured study. Where a capability is genuinely yours, bring its wording into a relevant bullet or skills section on your resume so a reader finds evidence beside the label. Leave unfamiliar requirements off rather than treating a gap as something to disguise; a truthful application that misses one bonus item stands up far better in an interview than a document built on borrowed claims."
+          "title": "Name a task",
+          "body": "For Excel, find the action attached to the software. Entering information into an existing form and building a workbook for monthly reconciliation both involve Excel. Keep the actual task visible beside the tool name. This makes it easier to choose which example to include in an application."
         },
         {
-          "title": "Compare several postings at once",
-          "body": "Extract lists from three or four listings for the same job family and place the copied results side by side. Terms that surface across most of them point to the core expectations of that occupation, while one-off entries often reveal a particular team's stack, budget, or local habits. Over a week of searching, those overlaps also tell you which vocabulary belongs in your general resume master copy and which belongs only in a targeted version."
+          "title": "Find a supporting record",
+          "body": "Think of a report you created, a project where you used the method or a situation where someone relied on your work. Describe it in your own words without forwarding confidential files. A date, audience and deliverable are often enough to decide whether your experience fits."
         },
         {
-          "title": "Prepare concrete interview examples",
-          "body": "Turn each important requirement into a prompt for a story you can tell aloud: a time you used that tool, solved that class of problem, or delivered a measurable outcome. For every term you plan to discuss, jot down the situation, what you personally decided, and how the work ended. Gaps you cannot evidence from your own history become honest research questions to raise with the interviewer instead of holes to paper over."
+          "title": "Identify different levels of experience",
+          "body": "If a posting asks for SQL queries and your only experience was viewing an existing dashboard, keep those details separate. You may have a strong example of interpreting a report and a genuine gap in query writing. One fact does not erase the other."
         },
         {
-          "title": "Plan learning priorities",
-          "body": "When preferred terms keep surfacing across different employers and you lack several of them, the pattern shows what training or guided practice would genuinely widen your options. Focus on recurring technical gaps before chasing an isolated tool mentioned once in an otherwise appealing posting. You can also use the list to audit an online course syllabus, checking whether its modules teach the exact concepts local employers keep requesting."
+          "title": "Save a question",
+          "body": "A posting might ask for dashboard ownership without saying whether that means creating dashboards, validating the figures or presenting them. Keep the phrase with a question about scope. It may prompt a useful discussion later, even if it never becomes a line in your resume."
         }
       ]
     },
     {
       "id": "editing-and-copying",
-      "title": "Edit first, then copy",
-      "body": "Extraction gives you a starting draft, not an untouchable answer key. Work through three short passes over the list before you send it anywhere else, and keep only entries that help your reader understand your fit.",
+      "title": "Edit a working copy without losing the source",
+      "body": "The job description keyword extractor lets you remove individual entries and add one you have verified. The buttons change the current list. The advertisement in the text box remains available for comparison. Download a copy before changing the text or starting another extraction if you need to preserve your edits.",
       "steps": [
         {
-          "title": "Prune loose leftovers",
-          "body": "Skim the extracted terms once for broad leftovers that survived cleanup but do not help you judge fit, such as vague business nouns detached from a clear task. Delete entries that describe the employer's industry background rather than something a person can know or do. This pass takes less than a minute and prevents your notes from drifting into a dictionary of corporate vocabulary."
+          "title": "Save the first result",
+          "body": "Download the original list so you have a record of the first pass. The plain text file shows the recognized groups and one term per line. Add a useful date or role name to your local filename. Avoid identifying a person or including private information in a shared filename."
         },
         {
-          "title": "Align phrasing with the posting",
-          "body": "If two entries describe nearly the same capability, keep the version the employer itself emphasises in its main requirements. When the posting uses an internal acronym or an unusual idiom for a familiar task, add that exact phrase so your notes mirror the team's own vocabulary, provided you already understand the work behind it. Consistent wording here saves confusion later when you write bullets against your notes."
+          "title": "Make a deliberate edit",
+          "body": "Use the removal control beside a word that does not help your review. To restore a phrase the parser split, enter it once in the field for a missed keyword and choose Add. New entries go under Required. If you need to keep a preferred phrase in its original group, document that distinction in your own notes."
         },
         {
-          "title": "Copy into your working document",
-          "body": "One tap copies the edited list to your clipboard, ready to paste at the top of a cover-letter draft, a row in a job-tracking spreadsheet, or an interview-preparation page. Keeping the list beside the posting URL and date lets you return to the exact expectations of that vacancy later, even if the original advertisement is taken offline before your interview."
+          "title": "Check the copy",
+          "body": "Choose Copy list and paste into a plain text document. Confirm the last term made it across and check the group labels. Clipboard settings can restrict access. When copying does not work, download the text file and open it locally. Look for duplicate wording after any manual additions."
         }
       ]
     },
     {
       "id": "worked-example-extraction",
-      "title": "A worked posting example",
-      "body": "Here is a short fictional posting for a data analyst role and a walkthrough of how to check the result you get from it. Real output follows the exact wording of whatever posting you paste in.",
+      "title": "A six-term example you can reproduce",
+      "body": "The built-in sample demonstrates what a longer operations posting can produce. For a smaller test of the job description keyword extractor, use just two lines. The point is to see exactly where the words go and what happens when you edit a result.",
       "steps": [
         {
-          "title": "Read the input excerpt",
-          "body": "Qualifications: two or more years writing SQL queries and building Tableau dashboards; strong Excel skills are required. Preferred: experience with dbt or Snowflake and knowledge of cohort analysis. Our team offers generous paid leave, hybrid working, and a commitment to equal opportunity employment for all applicants. Notice that the excerpt packs three kinds of content into four sentences: baseline skills, optional additions, and workplace perks."
+          "title": "Enter the required line",
+          "body": "Type “Required: SQL, Excel, reporting, reconciliation” without the quotation marks. Keep the four entries on the same line as the label. The words represent two tools and two activities. A real advertisement would normally describe what the activities involve."
         },
         {
-          "title": "Verify the required entries",
-          "body": "SQL, Tableau, dashboards, and Excel belong in the required group because the opening sentence frames them around qualifications and states that Excel is required. Check that each entry connects to a capability a candidate can show: someone preparing an application can point to specific dashboards built or queries written, whereas an abstract fragment left over from sentence structure would give them nothing concrete to evidence."
+          "title": "Enter the preferred line",
+          "body": "Start a new line with “Preferred: Tableau, Python” and run the extraction. You should have four required entries and two preferred ones. Check the labels and spellings, then download the file before trying the next edit."
         },
         {
-          "title": "Verify the preferred entries",
-          "body": "dbt, Snowflake, and cohort analysis belong in the preferred group, since the second sentence introduces them after its preferred label. For a job seeker who already knows SQL and Excel but has never touched dbt, seeing that boundary immediately changes the decision from 'am I eligible to apply' to 'which optional areas should I brush up on before a technical conversation'."
+          "title": "Test a duplicate",
+          "body": "Add Tableau again without changing the spelling. A second identical term should not appear. A differently worded phrase can still overlap with a term already present. Read the full list before deciding that you have found an additional requirement."
         },
         {
-          "title": "Inspect what was excluded",
-          "body": "Paid leave and hybrid working describe the employment package rather than a candidate's toolkit, so leaving them out keeps the working list focused on capabilities. The equal-opportunity clause is standard legal phrasing rather than a skill requirement. Scanning this leftover category is a quick sanity check: if a perk or policy phrase ever appears among your skills, remove it manually and move on."
+          "title": "Practice a correction",
+          "body": "For this exercise only, add “Example workflow” as a temporary term. It appears with the required entries. Download the list again and check the difference. Remove the extra term and confirm the next download agrees with the first file. A manual addition is a note you created and supplies no evidence about the vacancy."
         },
         {
-          "title": "Test against the original sentences",
-          "body": "Finish by reading the original excerpt once more beside your cleaned terms. Every kept entry should trace back to a specific skill or duty in those sentences, and nothing central should be missing. That habit of checking output against source text takes seconds and is far more reliable than assuming any automated reading of job ads will be flawless on every phrasing."
+          "title": "Return to real work",
+          "body": "Delete the practice text and paste the actual job description. Check the verbs around reporting. If the role asks for presenting reports to clients, a technical list containing just SQL and Excel has missed something important. Record that audience with the task."
         }
       ]
     },
     {
       "id": "privacy-and-files",
-      "title": "Private, free local processing",
-      "body": "Extraction relies on local processing in your browser, free with no sign-up and no account to create. Your job description is not uploaded to a remote server, saved on our side, or embedded in a URL.",
+      "title": "Start with plain text you can inspect",
+      "body": "You can run the job description keyword extractor with just the vacancy. A resume, name, address and contact details are unnecessary. Keep a private working copy when the source includes internal project names or information from a recruiter.",
       "items": [
         {
-          "title": "Pasted text and TXT files",
-          "body": "Paste straight from the job board page, or choose a plain TXT file exported from your notes. Both go through the same cleanup and grouping steps once you run the check."
+          "title": "Copy a public posting",
+          "body": "Select the relevant paragraphs, paste them into the box and inspect both ends of the text. Job boards can insert nearby listings, application links or unrelated summaries when you copy a whole page. Remove those before extracting."
         },
         {
-          "title": "PDFs with selectable text",
-          "body": "You can also import a PDF whose text a reader can highlight. An image-only or scanned PDF has no text layer to read, so when one is detected, copy the posting text from the job page and paste it directly instead."
+          "title": "Check any selected file",
+          "body": "The chooser lists text formats. Check whether the expected words actually appear in the box. If the previous text remains, clear it and paste directly. For a PDF, copy readable text from a suitable viewer. A picture of the posting will not supply the text the extractor needs."
         },
         {
-          "title": "Full policy and contact routes",
-          "body": "Read our [privacy policy](/privacy/) for complete handling details. Extraction never sends your pasted posting to a language model or matches it against a remote skills database."
+          "title": "Keep downloads separate",
+          "body": "Extraction runs in the browser. Downloaded files and clipboard contents can remain available outside the page. Check the [privacy policy](/privacy/) before working with sensitive material and use only documents you are authorized to review."
         }
       ]
     },
     {
       "id": "troubleshooting-lists",
-      "title": "When a list looks wrong",
-      "body": "Most odd results trace back to how the posting itself is formatted or phrased. Work through these four diagnostic checks when an extracted list feels thin, noisy, or missing a term you spotted.",
+      "title": "When a list is unexpectedly long or short",
+      "body": "A surprising output from the job description keyword extractor is easier to diagnose with a smaller excerpt. Compare the result of a single requirement with the result of the whole posting. Keep the original wording so you can retrace any changes you make to the test.",
       "steps": [
         {
-          "title": "Check the input length first",
-          "body": "A pasted snippet containing only a job title, salary band, and company name carries almost no requirement sentences to read. Bring over the responsibilities and qualifications sections together rather than copying the top banner of a job board. If you imported a document and received very little back, confirm that its paragraphs pasted as readable sentences rather than fragmented lines broken by layout columns."
+          "title": "No recognized terms",
+          "body": "A few common words such as “the of and” can produce an empty list. Replace them with a complete qualification containing a named tool or task. If nothing changes, check that the text really reached the box before pressing the extraction button."
         },
         {
-          "title": "Trace a missing term to its sentence",
-          "body": "Find the exact sentence where you saw the skill and read how the employer phrased it. Sometimes a posting names a broad category instead of the specific tool you use, or describes an outcome without naming the software behind it. Add your preferred wording manually for your own notes, while remembering that an employer's screening process may still look for the term as the company wrote it."
+          "title": "Too many fragments",
+          "body": "Look for a pasted introduction, broken lines or a repeated description of the company. Extract just the requirements section and compare the two lists. Keep duties that matter even when the employer mentioned them only in the introduction."
         },
         {
-          "title": "Prune corporate phrasing by hand",
-          "body": "Long corporate advertisements often pad duty lists with stock expressions about fast-paced environments, cross-functional teamwork, or passion for excellence. Rather than expecting a filter to know which soft phrases your target manager considers meaningful, remove the ones you find unhelpful from your working list and keep your attention on concrete tools, deliverables, and domain knowledge."
+          "title": "One group contains everything",
+          "body": "Check whether each heading and its terms were pasted together. Explicit labels beside the first entries can help separate the groups in a working copy. Keep the source version alongside your copy and avoid moving an optional requirement into the mandatory group by mistake."
         },
         {
-          "title": "Re-run and report persistent faults",
-          "body": "After changing the source text, run the extraction again and copy from the fresh output so an older clipboard version never slips into an application. If a clean, ordinary posting still produces a split you believe is plainly broken, send the input and what you expected through our [contact page](/contact/) so the owner can investigate the case."
+          "title": "An important phrase is missing",
+          "body": "Try the whole phrase in a short test. If it breaks apart, add the verified phrase to your notes. To report a repeatable problem, use the [contact page](/contact/) with a short fictional input and the result you expected. Remove names and confidential details."
         }
       ]
     },
     {
       "id": "honest-limits-of-keywords",
-      "title": "What a keyword list cannot tell you",
-      "body": "Extraction is a heuristic reading aid, not a recruiter's judgment or a hiring probability. A tidy list tells you which words are on the page, never how an employer will weigh a real human career.",
+      "title": "Read the vacancy once more before editing your resume",
+      "body": "The job description keyword extractor can identify wording worth investigating. It cannot decide whether you have sufficient experience or whether an employer will regard another qualification as equivalent. Keep the vacancy itself as the reference for those questions.",
       "items": [
         {
-          "title": "Seniority and scope still decide fit",
-          "body": "A posting may mention Python for a junior reporting job and Python for a machine-learning architecture position. Matching the word alone misses team size, decision authority, and depth."
+          "title": "Keep qualifiers",
+          "body": "Years of experience, location, working hours and professional credentials can be essential even when they make poor keywords. Write them on a separate checklist. A short list of tools should never replace the application instructions."
         },
         {
-          "title": "Postings sometimes overstate needs",
-          "body": "Ads occasionally inherit impossible wish lists, such as asking for more years with a tool than it has existed. Public release histories can keep you from ruling yourself out too early."
+          "title": "Write an example",
+          "body": "For each priority, state what you did, how you did it and who used the result. Remove a term if you cannot connect it to genuine experience. A more precise example is usually more useful than a longer skills list."
         },
         {
-          "title": "Never a hiring guarantee",
-          "body": "No standalone term list can speak for a specific employer's applicant tracking setup or promise callbacks. Treat overlap as a prompt for clear, honest phrasing rather than a licence to claim skills you cannot discuss."
+          "title": "Review the whole application",
+          "body": "A relevant term may already appear in your project description. Read that sentence before repeating it elsewhere. Decide whether another example adds different evidence or simply repeats a tool name."
         }
       ]
     },
     {
       "id": "run-extractor-again",
-      "title": "Extract a fresh list",
-      "body": "Scroll back to the job description keyword extractor above, paste the full posting, and copy the terms you can genuinely stand behind."
+      "title": "Take the next step",
+      "body": "Run the job description keyword extractor on one opening at a time. When your notes are ready, use the [Resume Match Checker](/) to compare the original posting with your draft. The checker uses the documents you paste there, independently of the list you edited here."
     }
   ],
   "faq": [
     {
-      "question": "Can I use the extracted terms on a LinkedIn profile or portfolio?",
-      "answer": "Yes, where they describe work you have actually done. Weave relevant phrases naturally into an experience entry, About paragraph, or project case study so a reader understands your role and results. Avoid dumping the raw list into a skills block, because profile readers respond better to clear context backed by concrete outcomes than to an unbroken wall of keywords."
+      "question": "Do I need to paste my resume?",
+      "answer": "No. This tool needs only the posting. Compare it with a resume separately when you are ready."
     },
     {
-      "question": "How many keywords should I keep for one job application?",
-      "answer": "There is no fixed quota. Keep the distinct tools, domain phrases, and responsibilities central to the role, then drop generic fillers and near-duplicates. A focused set of a couple dozen meaningful terms is usually easier to write from than a sprawling list of eighty nouns, and it forces you to prioritise what the employer stressed."
+      "question": "Can I sort terms by employer priority?",
+      "answer": "The groups are a reading aid. The tool cannot rank a manager's preferences. Check what the advertisement actually says."
     },
     {
-      "question": "Should my resume use the exact spelling or also spell out acronyms?",
-      "answer": "Use the employer's phrasing where it is natural and true for you, and consider giving both forms once when space allows, such as a certification's full title beside its initials. Natural phrasing inside a real achievement reads better than repeating both versions in every bullet, and it serves human readers as well as search filters."
+      "question": "Does adding a keyword change the posting?",
+      "answer": "No. It changes the current list. Keep a download of edited terms before starting another extraction."
     },
     {
-      "question": "Does a long list of extracted terms mean the job is a bad fit?",
-      "answer": "Not necessarily. Some recruiters paste an exhaustive department wish list even when day-to-day work centres on a few core tasks, while a concise ad from a small team may still be demanding. Read the responsibilities for emphasis and judge fit by your ability to deliver the main outcomes, not by the raw count of terms on your sheet."
+      "question": "Why is a preferred skill under Required?",
+      "answer": "A standalone heading may lose its connection to the terms beneath it. Compare with the original section and review the list before using it."
     },
     {
-      "question": "Can I mention these keywords in a networking message?",
-      "answer": "A networking note works best when it references one or two specific priorities from the posting rather than echoing the whole list. Mention a project where you handled a matching challenge and ask a genuine question about how the team approaches that area, which gives the contact something concrete and comfortable to respond to."
+      "question": "What does the text file contain?",
+      "answer": "It contains the current terms under their group headings. Add the source address, date and notes to your own working copy."
     }
   ],
   "schema": {

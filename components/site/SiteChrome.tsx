@@ -1,5 +1,8 @@
 "use client";
 
+import { AccountArea } from "../AccountArea";
+import { ShipsiteHeaderMenu } from "../ShipsiteHeaderMenu";
+
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteEvents } from "../SiteEvents";
@@ -34,7 +37,7 @@ export function SiteHeader({
   const brandLogo = config.brandLogo;
 
   return (
-    <header className="site-header" data-site-header="">
+    <header className="site-header resume-bar" data-site-header="">
       <a className="skip-link" href="#main">
         {t.skipToContent}
       </a>
@@ -43,6 +46,22 @@ export function SiteHeader({
           {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} /> : null}
           <span className="site-brand-name">{config.brandName}</span>
         </a>
+        <ShipsiteHeaderMenu className="ss-header-menu">
+          <summary aria-label={t.menu}><span>{t.menu}</span></summary>
+          <nav className="resume-drawer" aria-label={t.primaryNav}>
+            {nav.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="site-nav-link"
+                aria-current={isCurrent(link.href, here) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+            <AccountArea layout="list" pricingHref="" />
+          </nav>
+        </ShipsiteHeaderMenu>
         <nav className="site-nav" aria-label={t.primaryNav}>
           {nav.map((link) => (
             <a
@@ -55,6 +74,9 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
+        <div className="resume-account">
+          <AccountArea pricingHref="" />
+        </div>
       </div>
       <SiteEvents />
     </header>

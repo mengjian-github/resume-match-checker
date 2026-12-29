@@ -966,3 +966,104 @@ p {
 .content-preline {
   white-space: pre-line;
 }
+
+/* Keep the account reachable without displacing the tool or the page links. */
+.resume-bar {
+  --bar-paper: var(--rmc-surface);
+  --bar-ink: var(--rmc-ink);
+  --bar-line: var(--rmc-line);
+  --surface: var(--bar-paper);
+  --text: var(--bar-ink);
+  z-index: 40;
+}
+.resume-bar .site-header-inner { gap: clamp(14px, 2vw, 28px); align-items: center; }
+.resume-bar .site-brand { min-width: 0; }
+.resume-bar .site-brand img { flex-shrink: 0; }
+.resume-bar .resume-account { display: flex; flex: none; }
+.resume-bar .ss-header-menu { display: none; }
+.resume-bar :is(summary, a, button):focus-visible { outline: 3px solid var(--bar-ink); outline-offset: 2px; }
+.resume-bar [data-shipsite-account] :is(a, button) { min-block-size: 44px; box-sizing: border-box; }
+.resume-bar [data-shipsite-account] :is([data-shipsite-google-login], [data-shipsite-retry-config]) {
+  --accent: var(--bar-paper);
+  --on-accent: var(--bar-ink);
+  box-shadow: inset 0 0 0 1px var(--bar-ink);
+  text-decoration: none;
+  justify-content: center;
+}
+.resume-bar .resume-account { margin-inline-start: auto; }
+.resume-bar .site-nav-link { box-sizing: border-box; }
+@media (min-width: 960px) {
+  .resume-bar .site-brand-name { max-width: none; }
+}
+/* Older account menus emit an empty destination when upgrades are off. */
+.resume-bar [data-shipsite-account] a:is([href=""], :not([href])) {
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (max-width: 959px) {
+  .resume-bar .site-header-inner {
+    display: flex;
+    padding-block: 10px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .resume-bar .site-brand-name { font-size: clamp(16px, 4.6vw, 19px); line-height: 1.15; }
+  .resume-bar .site-nav, .resume-bar .resume-account { display: none; }
+  .resume-bar .ss-header-menu { display: block; position: relative; margin-inline-start: auto; }
+  .resume-bar .ss-header-menu > summary {
+    display: inline-flex;
+    min-height: 44px;
+    padding-inline: 12px;
+    gap: 9px;
+    color: var(--bar-ink);
+    font: 600 15px/1.25 system-ui, sans-serif;
+    background: var(--bar-paper);
+    border: 1px solid;
+    border-radius: 8px;
+  }
+  .resume-bar summary::after {
+    content: "";
+    inline-size: 7px;
+    block-size: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    margin-block-end: 3px;
+  }
+  .resume-bar details[open] > summary::after { rotate: 225deg; margin-block: 3px 0; }
+  .resume-drawer {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 10;
+    inset-inline-end: 0;
+    inset-block-start: calc(100% + 8px);
+    inline-size: min(19rem, 100vw - 48px);
+    max-block-size: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    padding: 12px;
+    gap: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--bar-line);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+    color: var(--bar-ink);
+    background: var(--bar-paper);
+  }
+  .resume-drawer > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    color: inherit;
+    font-size: 16px;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 0;
+    margin: 0;
+  }
+  .resume-drawer > a:is(:hover, [aria-current]) { background: var(--rmc-surface-2); }
+  .resume-drawer [data-shipsite-account] { box-sizing: border-box; padding-block-start: 10px; border-block-start: 1px solid var(--bar-line); min-inline-size: 0; }
+}
