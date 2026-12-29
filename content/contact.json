@@ -1,0 +1,70 @@
+{
+  "title": "Resume Match Checker – Contact",
+  "description": "Contact Resume Match Checker through the site message form for tool bugs, feature requests, privacy questions or policy enquiries.",
+  "h1": "Contact Resume Match Checker",
+  "heroText": "Write to the independent owner of Resume Match Checker through the message form on this page. The form is for questions about the site; resume and job description comparisons themselves run locally in your browser.",
+  "ctas": [
+    {
+      "label": "Back to the match checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Choose the subject that fits your message and include enough detail for the owner to understand the issue without seeing unrelated personal information.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Quote the small passage involved, the term or phrase you expected to count, and what the report showed. A short worked example is more useful than a full employment history."
+        },
+        {
+          "title": "A missing feature or extractor problem",
+          "body": "Describe the task you were trying to finish, the browser you used, and what happened. For file-import trouble, name the file type and whether the text could be selected."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Say what request you are making. Because comparisons stay on your device, there is no stored comparison history for the owner to retrieve or erase; messages sent through this form are separate."
+        }
+      ]
+    },
+    {
+      "id": "before-you-send",
+      "title": "Before you send",
+      "body": "The form transmits your message to the site so its owner can read and answer it, rather than keeping it inside your browser. Do not paste sensitive identifiers into a support note.",
+      "items": [
+        {
+          "title": "When to expect an answer",
+          "body": "The owner answers messages as they are reviewed, with no instant automated reply. Include a reply address you check, and do not rely on an answer arriving before an application deadline."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Resume Match Checker is a keyword-coverage tool, not a recruiter, employer or career adviser. The owner cannot influence an application, interpret an employer's internal screening rules, or provide legal advice.",
+      "items": [
+        {
+          "title": "Hiring and screening decisions",
+          "body": "A heuristic report is not an applicant tracking system verdict, interview guarantee or hiring probability, and support messages cannot change an outcome."
+        },
+        {
+          "title": "Writing or inventing experience",
+          "body": "Questions about presenting genuine experience are better handled by a qualified career adviser; this site will never suggest claiming skills you do not have."
+        },
+        {
+          "title": "Recovering local documents",
+          "body": "The owner never receives the resume or job description you check, so a lost local file or unsaved export cannot be recovered from the site."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Resume Match Checker",
+    "url": "https://resumematchchecker.com/contact/"
+  }
+}

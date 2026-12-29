@@ -1,0 +1,66 @@
+{
+  "title": "Resume Match Checker – Privacy Policy",
+  "description": "How Resume Match Checker handles resume text, job descriptions, local files, exports and messages sent through the contact form.",
+  "h1": "Privacy Policy",
+  "heroText": "Resume Match Checker is built so document comparisons happen on your device. Your resume and job description are not uploaded to a server, sent to an AI service, saved in a site account or placed in a shareable link.",
+  "ctas": [
+    {
+      "label": "Check a match privately",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "documents-you-enter",
+      "title": "Documents you enter",
+      "body": "Text pasted into the editors or read from a TXT or selectable PDF stays in the current browser session. Scanned or unreadable PDFs are not sent anywhere for conversion; the page simply asks you to paste text instead.",
+      "items": [
+        {
+          "title": "No content analytics",
+          "body": "The site does not transmit document text for tracking, analytics, advertising profiles or model training, and it runs no external scripts that inspect your input."
+        },
+        {
+          "title": "Clearing your screen",
+          "body": "Use the Clear all action to empty the editors and remove the current report from the page, or close the browser tab. Clearing the page does not affect any file you chose to download."
+        }
+      ]
+    },
+    {
+      "id": "files-and-exports",
+      "title": "Files and exports",
+      "body": "Local PDF parsing reads selectable text in your browser. When you choose to download a TXT report or print the report, the resulting file or print job is created for you and is outside the site's control."
+    },
+    {
+      "id": "hosting-and-messages",
+      "title": "Hosting and messages",
+      "body": "Like other websites delivered through Cloudflare, requests for pages and static assets can generate standard technical logs such as IP address, browser details, requested path and timestamp for delivery and security. Those request logs are separate from editor contents.",
+      "items": [
+        {
+          "title": "Contact form messages",
+          "body": "If you use the [contact form](/contact/), the message and reply details you supply are transmitted to the site's owner and kept so the enquiry can be handled and answered."
+        },
+        {
+          "title": "Service providers",
+          "body": "Cloudflare provides hosting and delivery infrastructure for the site. Resume Match Checker does not sell personal information or share document contents with advertisers."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can use the checker without an account, email address or any personally identifying details. To ask a privacy question or request action on a message you sent, write through the contact page; for policy questions also see the [Terms of Use](/terms/) and [Cookie Policy](/cookies/)."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Resume Match Checker Privacy Policy",
+    "url": "https://resumematchchecker.com/privacy/"
+  }
+}
