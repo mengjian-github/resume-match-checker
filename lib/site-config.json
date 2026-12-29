@@ -179,6 +179,17 @@
       "copyContractRef": "copy:eca48dcf8730a7120c2e73b4049f2403c7b875ec84fe8247367d15a8aa335a0f",
       "verdict": "not_applicable",
       "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How Resume Matching Works: Score Formula & Missed Words",
+      "description": "See exactly how the resume match score is calculated, why keywords get missed, and how to verify every result yourself in the browser.",
+      "index": true,
+      "navLabel": "How matching works",
+      "lastModified": "2026-12-29",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -189,6 +200,14 @@
     {
       "label": "Keyword extractor",
       "href": "/job-description-keyword-extractor/"
+    },
+    {
+      "label": "How matching works",
+      "href": "/methodology/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
     }
   ],
   "navGroups": [],
@@ -1172,8 +1191,8 @@
           "href": "/job-description-keyword-extractor/"
         },
         {
-          "label": "Contact",
-          "href": "/contact/"
+          "label": "How matching works",
+          "href": "/methodology/"
         }
       ]
     },

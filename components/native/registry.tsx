@@ -9,6 +9,7 @@ import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { JobDescriptionKeywordExtractorPage } from "./JobDescriptionKeywordExtractorPage";
 import { PrivacyPage } from "./PrivacyPage";
+import { MethodologyPage } from "./MethodologyPage";
 import { TermsPage } from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/job-description-keyword-extractor/": JobDescriptionKeywordExtractorPage,
   "/privacy/": PrivacyPage,
+  "/methodology/": MethodologyPage,
   "/terms/": TermsPage,
 };
 

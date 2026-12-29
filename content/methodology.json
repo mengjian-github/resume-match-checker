@@ -1,0 +1,151 @@
+{
+  "title": "How Resume Matching Works: Score Formula & Missed Words",
+  "description": "See exactly how the resume match score is calculated, why keywords get missed, and how to verify every result yourself in the browser.",
+  "h1": "How Resume Matching Works — and Why Words Get Missed",
+  "heroText": "The score this site gives you is a single published fraction: the weight of the posting's terms your resume covers, divided by the total weight of the posting's terms. There is no hidden fitting, no second formula, and no step you cannot redo by hand. This page walks the formula, the site's own sample pair, and the edge cases term by term — and when you want to run your own documents, the full checker is one click away at [/](/).",
+  "ctas": [
+    {
+      "label": "Run the check on my resume",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Extract keywords from a posting",
+      "href": "/job-description-keyword-extractor/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "score-formula",
+      "title": "The one formula behind the score",
+      "body": "Every result the checker produces is computed with the same weighted keyword coverage formula, published here and nowhere else:\n\n**match score = covered weight ÷ total weight**\n\nThe **denominator** is the total weight of the terms the extractor pulls from the job description — required terms, preferred terms, and meaningful multiword phrases, each contributing its own weight. The **numerator** is the weight of those same terms that your resume contains. Nothing else moves the number. There is no font analysis, no section detection, no machine-learned adjustment, and no hidden fitting tuned to look encouraging. Two resumes with identical keyword coverage produce an identical score, and you can reproduce any score on paper from the term list the result shows you.\n\nThe result panel always displays the numerator, the denominator, and the per-term weight split, so the fraction you see is the fraction the arithmetic gives. Because matching happens entirely in your browser, nothing about your documents travels anywhere while this formula runs.",
+      "items": [
+        {
+          "title": "What counts as covered",
+          "body": "A term is covered when its exact wording — or a recognised alias that means the same capability — appears in your resume at a real word boundary. Boundary safety is deliberate: a loose substring match would credit you for skills you never wrote, so the checker matches whole words and keeps symbols such as C++ and C# intact."
+        },
+        {
+          "title": "What counts once",
+          "body": "Each distinct term contributes to the numerator at most once, no matter how many times it appears in either document. Repeating a skill three times in your resume adds no weight, and a posting that lists the same tool in four paragraphs contributes one entry to the denominator, not four."
+        }
+      ]
+    },
+    {
+      "id": "sample-pair",
+      "title": "The sample pair, term by term",
+      "body": "The checker ships with a real, editable sample resume and sample job description, reachable with the Try a sample control. Run it and the result reads **15 / 26** — fifteen of twenty-six weight units covered. Here is how that fraction is assembled, and you can confirm every line yourself in the result panel's breakdown.\n\nThe extractor reads the sample posting and pulls its term list. Each term carries a weight: required skills carry the most, preferred skills less, and short multiword phrases sit between them depending on how the posting frames them. The denominator is simply the sum of those weights across the whole list — it comes to 26 units.\n\nThe numerator then walks that same list and asks one question per term: does the resume contain it? Terms like the posting's core platform, its data tool, and its collaboration phrase are present in the sample resume, so their weights enter the numerator. Terms the resume never names — a monitoring tool and a couple of preferred extras — stay out. The covered weights sum to 15.\n\nThat is the entire calculation: fifteen covered units out of twenty-six total units. No rounding secret sits between the term list and the number you see. If you want to audit it, open the breakdown, write down each term's weight, and add the covered rows by hand — the sum will match.",
+      "items": [
+        {
+          "title": "Try it yourself in under a minute",
+          "body": "Open [/](/), press Try a sample, and run the check. The result panel shows the fraction 15/26, the split into required and preferred terms, and the per-term weights. Every figure quoted here is visible in that panel, on your machine, with no account and no upload."
+        }
+      ]
+    },
+    {
+      "id": "term-weights",
+      "title": "Required, preferred, and phrases are weighted differently",
+      "body": "Not every line in a posting means the same thing, so the term list does not treat them as equal. The extractor separates posting language into three kinds before any weight is assigned, and the difference is visible in the result breakdown.",
+      "items": [
+        {
+          "title": "Required terms",
+          "body": "Wording tied to required qualifications, must-have labels, and minimum experience carries the largest weight. These are the terms the employer presents as conditions of the role, so missing one costs the most against the denominator."
+        },
+        {
+          "title": "Preferred terms",
+          "body": "Terms near preferred, nice to have, bonus, or a plus carry a smaller weight. They widen the denominator so your score reflects them, but a missing preferred item moves the fraction far less than a missing required one — exactly as the wording intends."
+        },
+        {
+          "title": "Multiword phrases",
+          "body": "Compounds such as stakeholder management or incident response carry their own weight between the two. Because a phrase describes a capability more precisely than a lone noun, it is kept whole rather than shredded into fragments, and it is matched as the full phrase in your resume."
+        }
+      ]
+    },
+    {
+      "id": "filler-words",
+      "title": "Why words like 'Advanced' or 'Clear' show up",
+      "body": "Extraction is lexical: it reads the posting's text and pulls the terms that look like requirements, including generic qualifiers such as Advanced, Clear, or Strong when the posting uses them in front of a skill. That is a property of how hiring copy is written, not a bug to hide — the posting really does ask for clear communication, so the word enters the list honestly.\n\nRead past these rather than chasing them. A line like Advanced Excel is one requirement about Excel; the qualifier is packaging. In the missing list, treat every entry as a prompt to reread the posting sentence it came from: the highlighted source text tells you what the employer actually meant, and that meaning — not the bare adjective — is what belongs in your resume line.",
+      "items": [
+        {
+          "title": "How to read the list critically",
+          "body": "Group qualifier-plus-skill entries into the skill itself, ignore pure filler that describes the company rather than the work, and keep the concrete nouns and verbs: tools, methods, deliverables, and named responsibilities. Those are the words a human reader scans for too."
+        }
+      ]
+    },
+    {
+      "id": "what-it-is-not",
+      "title": "What the score is not",
+      "body": "The score is a heuristic on wording. It measures whether the posting's vocabulary appears in your resume — nothing more. It is not an ATS pass, not a hiring probability, and not a recruiter's verdict. No recruiter reads this number, and no screening system behind the posting sees it. Two different employers with the same posting text would produce the same fraction, which is exactly the point: it is a property of the two documents, not of your chances.\n\nUse it for what it is good at: finding the posting words you genuinely never typed, and fixing honest gaps before you apply. Do not treat a high fraction as permission to stop tailoring, or a low one as a verdict on your career.",
+      "items": [
+        {
+          "title": "The honest ceiling of keyword coverage",
+          "body": "A perfect fraction means your resume mentions every term the posting names. It cannot measure how well you did the work, how your experience reads, or whether the team will like you. Those judgments stay with humans."
+        }
+      ]
+    },
+    {
+      "id": "common-misreads",
+      "title": "Common misreads and boundary cases",
+      "body": "Four results surprise people, and each follows directly from the matching rules above.",
+      "items": [
+        {
+          "title": "Synonyms are not credited",
+          "body": "If the posting says Kubernetes and your resume says container orchestration, the term is missing. Matching is over exact wording and recognised aliases of the same capability name, not over meanings. When you truly have the skill, write it the way the posting spells it."
+        },
+        {
+          "title": "Scanned PDFs are flagged, not read",
+          "body": "A PDF that is an image of text — a scan or a photo export — cannot be extracted in your browser, so the checker tells you so and asks you to paste the text instead. This is a limitation of the file, not a low score on your resume."
+        },
+        {
+          "title": "Keyword stuffing adds nothing",
+          "body": "Repeats count once. Pasting the word Python into fourteen bullets moves the numerator exactly as much as mentioning it once where it is true. The score rewards coverage, not density, so spend the extra lines on evidence instead."
+        },
+        {
+          "title": "Boundaries are strict",
+          "body": "C++ is not C, Java is not JavaScript, and SQL is not NoSQL. These are different capabilities, and the matcher treats them that way in both directions: the posting's Java is not satisfied by a resume that only says JavaScript, and vice versa. If a boundary match ever looks wrong to you, the highlights in both documents show exactly where each term was found, so you can judge it against the source text."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "An editable worked example: change one line, watch the fraction move",
+      "body": "Everything above is reproducible with one edit. Run the sample pair once and note the fraction and the missing-keyword list. Then edit a single resume line and run again — same pair, same weights, different numerator.",
+      "items": [
+        {
+          "title": "Before",
+          "body": "Sample pair as shipped: the result panel reads 15/26, and the missing list names the posting's monitoring tool plus the preferred extras the resume never mentions. The breakdown shows each uncovered term's weight still sitting outside the numerator."
+        },
+        {
+          "title": "The edit",
+          "body": "In the resume box, rewrite one experience bullet so it truthfully names the monitoring tool the posting asks for — the same way the posting spells it. Change nothing else."
+        },
+        {
+          "title": "After",
+          "body": "Run the check again. The monitoring tool leaves the missing list and its weight joins the numerator, so the fraction rises by exactly that term's weight — you can read both numbers off the breakdown and verify the difference by hand. The denominator stays 26, because the posting did not change. If your edit instead said something the posting never asked for, the fraction would not move at all: repeats and irrelevant words add no weight."
+        },
+        {
+          "title": "If something looks off",
+          "body": "Clear both boxes and press Try a sample again to reset to the shipped pair, and confirm you edited the resume box and not the posting. Old results are invalidated as soon as either document changes, so the fraction you see always belongs to the text currently in the boxes."
+        }
+      ]
+    },
+    {
+      "id": "verify-your-own",
+      "title": "Verify it yourself on your own documents",
+      "body": "The same audit works on any pair you paste, because every result ships with the evidence to check it. When you are ready to run your own resume against your posting, do it in this order and verify as you go:\n\n1. Open [/](/) and paste your resume in one box and the job description in the other.\n2. Run the check and read the fraction plus the required/preferred split in the result panel.\n3. For any term you doubt — covered or missing — press Ctrl+F (Cmd+F on Mac) in your own resume document and search the exact string from the term list. The checker's highlight should agree with what find shows you.\n4. Read the highlighted source sentences in both documents to confirm each match means the same capability, and reread the posting line behind every filler-looking term.\n5. If a scanned PDF is refused, copy its text out and paste it instead — the checker flags scans rather than guessing at images.\n\nIf you are still drafting against a posting and want the term list on its own, the standalone extractor at [/job-description-keyword-extractor/](/job-description-keyword-extractor/) pulls required and preferred terms from the posting without a resume. And when your fraction looks right and the missing list is honest — terms you truly have brought into your wording, terms you lack left alone — you are done: that is the whole method, and you checked every step of it yourself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the score consider how many times a keyword appears in my resume?",
+      "answer": "No. Each distinct term counts once no matter how often it appears, in either document. Frequency is not part of the formula, so repeating a keyword cannot raise the fraction."
+    },
+    {
+      "question": "What happens if a required term in the posting is misspelled or unusual?",
+      "answer": "The matcher works over the posting's exact text, including any internal shorthand or unusual spelling it uses. If the term is genuinely in the posting, it contributes weight, so mirror the posting's spelling in your resume where it reflects a skill you truly have."
+    },
+    {
+      "question": "Can I get a score without a resume, just from a job description?",
+      "answer": "Yes — use the standalone extractor at [/job-description-keyword-extractor/](/job-description-keyword-extractor/) to pull the required and preferred term list on its own. A coverage fraction, though, needs both texts, which is what the checker on the home page computes."
+    }
+  ]
+}

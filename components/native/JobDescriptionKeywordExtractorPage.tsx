@@ -36,6 +36,13 @@ export function JobDescriptionKeywordExtractorPage({ content, config }: NativeRo
             </div>
           ) : null}
           <ApprovedSections sections={sections} />
+          <section className="rmc-related" aria-label="Related page">
+            <p>
+              The keyword list is only half the picture. To see how the match score itself is calculated — the exact
+              formula, why words get missed and how to verify every result by hand — read{" "}
+              <a href="/methodology/">How Resume Matching Works — and Why Words Get Missed</a>.
+            </p>
+          </section>
           {faq.length ? (
             <section className="rmc-faq" aria-label={t.faqLabel}>
               <h2 className="ss-section-title">{t.faqLabel}</h2>
