@@ -114,6 +114,98 @@
    "items": []
   },
   {
+   "id": "how-to-use",
+   "title": "How to run a check",
+   "body": "Five steps from pasted text to a report you can print or save.",
+   "steps": [
+    {
+     "title": "Paste the job description",
+     "body": "Copy the posting exactly as you found it, including the lines that mark a skill as required or preferred. Leave those lines out and the report has to treat every term as required, which it tells you about."
+    },
+    {
+     "title": "Paste your resume",
+     "body": "Paste the resume text in the second box, or drop in a TXT file or a PDF whose text you can select."
+    },
+    {
+     "title": "Prune the term list",
+     "body": "If the posting's wording put a term on the wrong list, move it between required and preferred before you run the check."
+    },
+    {
+     "title": "Press Check match",
+     "body": "The comparison runs in your browser and returns the fraction, the two lists, the missing terms and the highlights."
+    },
+    {
+     "title": "Read, print or save the report",
+     "body": "Work through the missing list with the report beside your resume, and print or download it from the same screen."
+    }
+   ]
+  },
+  {
+   "id": "worked-example",
+   "title": "A worked example",
+   "body": "One posting, one resume, and the arithmetic that comes out of them. Try a sample opens a pair much like this.",
+   "steps": [
+    {
+     "title": "The posting asks for eight terms",
+     "body": "A support analyst posting names Zendesk, SQL, Excel, ticketing systems, escalation handling, knowledge base writing and Salesforce, and marks knowledge base writing as preferred. Boilerplate about equal opportunity and benefits is set aside."
+    },
+    {
+     "title": "The resume covers five of them",
+     "body": "The resume mentions Zendesk, Excel, ticketing systems, escalation handling and Salesforce. It prints no SQL keyword, and says nothing about writing or maintaining a knowledge base."
+    },
+    {
+     "title": "The report reads 5/8",
+     "body": "Covered terms come first and preferred terms second, so the missing list names SQL under required and knowledge base writing under preferred. Repeating Zendesk three times in the resume changes nothing."
+    },
+    {
+     "title": "What to do with it",
+     "body": "If the resume truly used SQL, one honest line about it closes the gap. The preferred term stays a note rather than an instruction, because a posting that says preferred is saying what it would like, not what it requires."
+    }
+   ]
+  },
+  {
+   "id": "boundary-rules",
+   "title": "Why C++ is not C",
+   "body": "Technical postings are full of terms that look like pieces of other terms, and a naive word count would hand out points for the wrong ones.",
+   "items": [
+    {
+     "title": "Word boundaries, not substring search",
+     "body": "A match has to sit on a word boundary, so the letters C inside C++ do not answer a posting that asks for C alone, and a short skill is never found inside a longer word."
+    },
+    {
+     "title": "Java is not JavaScript",
+     "body": "A front-end posting that lists JavaScript does not get credit from a back-end Java role on your resume. The two are stored as separate terms even though one is written inside the other."
+    },
+    {
+     "title": "SQL is not NoSQL",
+     "body": "A data posting that asks for both sees two rows, and a resume that mentions one shows a gap on the other. Storing the pair as one skill would quietly inflate your coverage."
+    },
+    {
+     "title": "Aliases cover the honest spellings",
+     "body": "Common skill aliases are folded together, so Postgres answers PostgreSQL and JS answers JavaScript. That keeps the report fair when you wrote the short form, without stretching a term to mean something you never did."
+    }
+   ]
+  },
+  {
+   "id": "pdf-limit",
+   "title": "When a PDF will not load",
+   "body": "Loading a file runs in your browser, and a PDF can fail for reasons the page can show you.",
+   "items": [
+    {
+     "title": "Selectable text loads, images do not",
+     "body": "A PDF saved from Word or Google Docs carries a text layer and reads cleanly. A scan or phone photo of a printed resume is an image, and there is no text for any reader to find."
+    },
+    {
+     "title": "What the page tells you",
+     "body": "An unreadable file produces a plain message instead of a silent failure, and the paste box stays ready, so you can copy the text from the PDF viewer and paste it in."
+    },
+    {
+     "title": "Corrupt and half-written files",
+     "body": "A download that stopped midway, or a file that is not really a PDF, is rejected with the same message. Nothing is sent anywhere to be recovered, which is also why nothing is at risk."
+    }
+   ]
+  },
+  {
    "id": "two-ways-to-use",
    "title": "Two jobs on this site",
    "body": "Checking a match and reading a posting are different tasks. The checker here compares the two texts; the [keyword extractor](/job-description-keyword-extractor/) answers the earlier question — what a posting is asking for at all — and turns each posting into an editable list you can copy into your notes.",
@@ -135,6 +227,52 @@
     {
      "title": "Keep the posting's wording",
      "body": "Use the term the posting used rather than a private abbreviation; the report follows the posting vocabulary."
+    }
+   ]
+  },
+  {
+   "id": "reading-the-lists",
+   "title": "Reading the two lists",
+   "body": "The report splits the posting's terms into two columns, and the split is decided by the wording of the posting, not by a fixed importance rank.",
+   "items": [
+    {
+     "title": "Required column",
+     "body": "Lines headed requirements, must have or minimum qualifications build the required list. Every term there carries full weight in the fraction, and a missing one is the gap worth closing first."
+    },
+    {
+     "title": "Preferred column",
+     "body": "Nice to have, preferred or a plus build the preferred list at a lower weight, so the score moves less when it is missing. Treat it as a note, not an instruction."
+    },
+    {
+     "title": "When the posting never says",
+     "body": "A posting that never marks either puts its skill lines in required by default, and the report warns you about it so you can move a term down before you judge the number."
+    },
+    {
+     "title": "Missing terms keep their side",
+     "body": "The missing list keeps the same split, so you can see at a glance whether what is absent is a must-have term or a preferred one."
+    }
+   ]
+  },
+  {
+   "id": "what-gets-left-out",
+   "title": "What gets left out",
+   "body": "The denominator holds job-relevant terms only, and that is why the fraction moves when you close a real gap and stays still when you pad the text.",
+   "items": [
+    {
+     "title": "Boilerplate is set aside",
+     "body": "Equal-opportunity lines, background checks and legal notices appear in nearly every posting and are set aside rather than counted."
+    },
+    {
+     "title": "Housekeeping never counts",
+     "body": "Salary ranges, benefits, application instructions, dates and the company name are left out of both lists."
+    },
+    {
+     "title": "Boundary, alias and repeat rules apply here too",
+     "body": "Terms are stored on word boundaries, aliases are folded together and a repeated term earns no second credit, so what remains is the posting's real ask."
+    },
+    {
+     "title": "An empty denominator is not a percentage",
+     "body": "If a posting yields no recognizable terms, the report says so rather than printing a percentage over nothing."
     }
    ]
   }
