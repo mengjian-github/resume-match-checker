@@ -1,404 +1,229 @@
 {
-  "title": "Resume Match Checker – Free, Private, No Sign-Up",
-  "description": "Compare a resume with a job description in your browser and see a transparent keyword coverage score with required and preferred skills, missing keywords and highlighted matches.",
-  "h1": "Resume Match Checker",
-  "heroText": "Paste a resume and one job description, press Check match, and see which of the posting's terms your resume already covers. Plain text pastes work best — text copied out of a PDF is fine, but an image-only scan of a resume gives the checker nothing to read. You get a keyword coverage score written as a fraction, the required skills and preferred skills listed apart, the missing keywords spelled out, and the matches highlighted in both texts. Working through a posting before you rewrite? The [job description keyword extractor](/job-description-keyword-extractor/) pulls the term list out of one posting on its own.",
-  "ctas": [
-    {
-      "label": "Check match",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Try a sample",
-      "href": "/",
-      "primary": false
-    }
-  ],
-  "sections": [
-    {
-      "id": "score-explained",
-      "title": "How the score is built",
-      "body": "Every term the posting uses carries a weight, and the score is the weight your resume covers divided by the weight of the whole posting.",
-      "items": [
-        {
-          "title": "A plain fraction, not a mystery percentage",
-          "body": "Your report prints the numerator and the denominator, so a result such as 31 of 44 reads as 31/44. Every point maps back to a term you can point at in the text."
-        },
-        {
-          "title": "Required skills and preferred skills, kept apart",
-          "body": "Lines the posting presents as required build the first list, and lines it marks as preferred or nice to have build the second. A gap in the first list costs more than a gap in the second."
-        },
-        {
-          "title": "Missing keywords, named",
-          "body": "Terms your resume never mentions are listed under the list they came from, spelled the way the posting spells them, so you can search your own document for each one."
-        },
-        {
-          "title": "Matches highlighted in both texts",
-          "body": "The hits are marked inside your resume and inside the posting at the same time, so you can confirm that a counted match is your own sentence and not an incidental word."
-        }
-      ],
-      "table": {
-        "caption": "What the checker counts and what it ignores",
-        "columns": [
-          "Situation",
-          "What the checker does"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "A term you repeat five times in your resume",
-              "Counted once: duplicates never raise the score"
-            ],
-            "status": "working",
-            "recordKey": "repeat-once",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          },
-          {
-            "cells": [
-              "C++ written next to C",
-              "Two separate terms; word boundaries keep them apart"
-            ],
-            "status": "working",
-            "recordKey": "boundary-cpp",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          },
-          {
-            "cells": [
-              "C# and C++ in the same posting",
-              "Each is its own term"
-            ],
-            "status": "working",
-            "recordKey": "boundary-csharp",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          },
-          {
-            "cells": [
-              "SQL and NoSQL",
-              "Read as different skills, never folded together"
-            ],
-            "status": "working",
-            "recordKey": "boundary-sql",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          },
-          {
-            "cells": [
-              "Java and JavaScript",
-              "Two separate terms; a mention of one does not credit the other"
-            ],
-            "status": "working",
-            "recordKey": "boundary-java",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          },
-          {
-            "cells": [
-              "A common alias of a skill",
-              "Matched to its usual form, such as Postgres for PostgreSQL"
-            ],
-            "status": "working",
-            "recordKey": "alias",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          },
-          {
-            "cells": [
-              "Job-posting boilerplate",
-              "Ignored: equal-opportunity lines, benefits and legal text add no terms"
-            ],
-            "status": "working",
-            "recordKey": "boilerplate",
-            "evidenceRefs": [
-              "ev_001"
-            ],
-            "observedAt": "2026-12-28",
-            "sourceUrl": "https://resumematchchecker.com/"
-          }
-        ]
-      }
-    },
-    {
-      "id": "local-privacy",
-      "title": "Nothing leaves your browser",
-      "body": "The comparison runs as local processing inside this page, in the same tab you opened. There is no account, no upload, no saved copy and no third-party script, and closing the tab ends the session.",
-      "items": [
-        {
-          "title": "TXT and selectable PDF stay on your device",
-          "body": "A TXT file, or a PDF whose text you can select, is read on your own machine by a parser bundled with the page. A scan with no text layer cannot be read: the page says so and hands you the paste box instead. The text layer is pulled out by an open-source PDF reader that runs in the browser, [PDF.js](https://mozilla.github.io/pdf.js/)."
-        },
-        {
-          "title": "An edit clears the previous report",
-          "body": "If you change either text after a check, the old score and its download are cleared. You can never print or save a report that no longer matches the words in the two boxes."
-        }
-      ]
-    },
-    {
-      "id": "honest-boundaries",
-      "title": "What it cannot tell you",
-      "body": "This is a heuristic that counts terms, not a hiring verdict. No applicant tracking system ran here and no model read your resume, so the number says nothing about your odds of an interview.",
-      "items": [
-        {
-          "title": "Not an ATS verdict",
-          "body": "Hiring software weighs seniority, dates and layout with logic nobody outside can see, and a recruiter reads the rest. A high score here is a comment on wording, never a prediction of a call back."
-        },
-        {
-          "title": "It will not write experience you lack",
-          "body": "The report points at missing keywords and stops there. It never invents a job, a skill or a date for you, and a term you cannot honestly claim is better left uncovered than added."
-        },
-        {
-          "title": "A posting with nothing to count",
-          "body": "If the job description yields no recognizable terms, the report says so rather than printing a percentage over an empty denominator. A salary line or a list of benefits is not a skill."
-        }
-      ]
-    },
-    {
-      "id": "how-to-use",
-      "title": "How to run a check",
-      "body": "Five steps from pasted text to a report you can print or save.",
-      "steps": [
-        {
-          "title": "Paste the job description",
-          "body": "Copy the posting exactly as you found it, including the lines that mark a skill as required or preferred. Leave those lines out and the report has to treat every term as required, which it tells you about."
-        }
-      ]
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "One posting, one resume, and the arithmetic that comes out of them. Try a sample opens a pair much like this.",
-      "steps": [
-        {
-          "title": "The posting asks for eight terms",
-          "body": "A support analyst posting names Zendesk, SQL, Excel, ticketing systems, escalation handling, knowledge base writing and Salesforce, and marks knowledge base writing as preferred. Boilerplate about equal opportunity and benefits is set aside."
-        },
-        {
-          "title": "The resume covers five of them",
-          "body": "The resume mentions Zendesk, Excel, ticketing systems, escalation handling and Salesforce. It prints no SQL keyword, and says nothing about writing or maintaining a knowledge base."
-        },
-        {
-          "title": "The report reads 5/8",
-          "body": "Covered terms come first and preferred terms second, so the missing list names SQL under required and knowledge base writing under preferred. Repeating Zendesk three times in the resume changes nothing."
-        },
-        {
-          "title": "What to do with it",
-          "body": "If the resume truly used SQL, one honest line about it closes the gap. The preferred term stays a note rather than an instruction, because a posting that says preferred is saying what it would like, not what it requires."
-        }
-      ]
-    },
-    {
-      "id": "boundary-rules",
-      "title": "Why C++ is not C",
-      "body": "Technical postings are full of terms that look like pieces of other terms, and a naive word count would hand out points for the wrong ones.",
-      "items": [
-        {
-          "title": "Word boundaries, not substring search",
-          "body": "A match has to sit on a word boundary, so the letters C inside C++ do not answer a posting that asks for C alone, and a short skill is never found inside a longer word."
-        },
-        {
-          "title": "Java is not JavaScript",
-          "body": "A front-end posting that lists JavaScript does not get credit from a back-end Java role on your resume. The two are stored as separate terms even though one is written inside the other."
-        },
-        {
-          "title": "SQL is not NoSQL",
-          "body": "A data posting that asks for both sees two rows, and a resume that mentions one shows a gap on the other. Storing the pair as one skill would quietly inflate your coverage."
-        },
-        {
-          "title": "Aliases cover the honest spellings",
-          "body": "Common skill aliases are folded together, so Postgres answers PostgreSQL and JS answers JavaScript. That keeps the report fair when you wrote the short form, without stretching a term to mean something you never did."
-        }
-      ]
-    },
-    {
-      "id": "pdf-limit",
-      "title": "When a PDF will not load",
-      "body": "Loading a file runs in your browser, and a PDF can fail for reasons the page can show you.",
-      "items": [
-        {
-          "title": "Selectable text loads, images do not",
-          "body": "A PDF saved from Word or Google Docs carries a text layer and reads cleanly. A scan or phone photo of a printed resume is an image, and there is no text for any reader to find."
-        },
-        {
-          "title": "What the page tells you",
-          "body": "An unreadable file produces a plain message instead of a silent failure, and the paste box stays ready, so you can copy the text from the PDF viewer and paste it in."
-        },
-        {
-          "title": "Corrupt and half-written files",
-          "body": "A download that stopped midway, or a file that is not really a PDF, is rejected with the same message. Nothing is sent anywhere to be recovered, which is also why nothing is at risk."
-        }
-      ]
-    },
-    {
-      "id": "two-ways-to-use",
-      "title": "Two jobs on this site",
-      "body": "Checking a match and reading a posting are different tasks, and each has its own page.",
-      "items": [
-        {
-          "title": "Match a resume to a posting",
-          "body": "The checker on this page compares the two texts and returns the fraction, the lists and the highlights. The [keyword extractor](/job-description-keyword-extractor/) answers the earlier question of what a posting is asking for at all."
-        },
-        {
-          "title": "Read the posting on its own",
-          "body": "When you have several postings to screen before you rewrite anything, the extractor turns each one into an editable list you can copy into your own notes."
-        }
-      ]
-    },
-    {
-      "id": "remember",
-      "title": "What to change after reading the report",
-      "body": "Use the missing list as a checklist, not a to-do list you obey blindly.",
-      "items": [
-        {
-          "title": "Rewrite, do not pile on",
-          "body": "Where you can truthfully claim a missing skill, work it into the line that already describes that work. A skills list at the top is the weakest place to prove it."
-        },
-        {
-          "title": "Search your own text",
-          "body": "Before you blame the tool, use the browser's find command on your resume for the exact string the posting used; a synonym you never typed cannot be matched in your favor."
-        },
-        {
-          "title": "Keep the posting's wording",
-          "body": "If you have the skill, use the term the posting used rather than a private abbreviation. The posting has its own vocabulary and the report follows it."
-        }
-      ]
-    },
-    {
-      "id": "reading-the-lists",
-      "title": "How the two lists are read",
-      "body": "Each posting gives every term a home before anything is counted, and that placement changes the weight it carries.",
-      "items": [
-        {
-          "title": "Wording that marks a requirement",
-          "body": "Lines headed requirements, must have, minimum qualifications or a phrase such as you will need send their terms to the required list. Credentials and years of experience are read there too, even though the report can only tell you the words are absent."
-        },
-        {
-          "title": "Wording that marks a preference",
-          "body": "Lines such as nice to have, preferred, bonus or a plus send their terms to the preferred list, at a lower weight than a requirement."
-        },
-        {
-          "title": "A posting with no such heading",
-          "body": "When a posting never says required or preferred, its skill lines land in the required list by default, and the report warns you that only the wording of the posting bounded the split."
-        }
-      ]
-    },
-    {
-      "id": "what-gets-left-out",
-      "title": "What gets left out of the count",
-      "body": "The denominator holds job-relevant terms only, so posting boilerplate is set aside before counting and cannot lower your score.",
-      "items": [
-        {
-          "title": "Equal-opportunity and legal lines",
-          "body": "Statements about being an equal-opportunity employer, background checks and legal notices are set aside. They appear in nearly every posting and say nothing about the work."
-        },
-        {
-          "title": "Pay, benefits and application instructions",
-          "body": "Salary ranges, benefit lists, office days and how to apply stay in the text you pasted but are never counted as a term."
-        },
-        {
-          "title": "Numbers, dates and headcount",
-          "body": "Years, dates and figures such as ten or 2019 are read as the words they are and never become a scored term."
-        },
-        {
-          "title": "The company name and the job title",
-          "body": "A company name repeats through every posting and earns credit from nobody; it stays out of the lists."
-        },
-        {
-          "title": "Filler words",
-          "body": "The usual connecting words and job-posting phrases are trimmed before scoring, which keeps the denominator about skills and duties."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "How many words does the score count?",
-      "answer": "It counts weighted terms rather than words. The denominator is the total weight of the terms in the posting and the numerator is the weight of those your resume covers, so a posting with forty terms and a resume covering half of them reads as a fraction near one half."
-    },
-    {
-      "question": "Does a longer resume score higher?",
-      "answer": "No. Length adds nothing if the extra words are not terms the posting asks for, and repeating a term earns it no second credit. The score moves only when you cover a new term from the posting."
-    },
-    {
-      "question": "Is the result the same as a recruiter's judgment?",
-      "answer": "It is not. A recruiter reads for seniority, fit and evidence, while this tool counts whether the words a posting asks for appear in your resume. The two answers can differ in either direction, which is why the score is labelled a heuristic."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The two boxes stack, the report reads top to bottom, and the print and download buttons sit on the same screen. A large PDF may take a moment to read on an older phone."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "@id": "https://resumematchchecker.com/#app",
-        "name": "Resume Match Checker",
-        "url": "https://resumematchchecker.com/",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Any modern browser",
-        "description": "Compares a resume with a job description in the browser and reports a transparent keyword coverage score with required and preferred terms, missing keywords and highlighted matches.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Resume Match Checker"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://resumematchchecker.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How many words does the score count?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "It counts weighted terms rather than words. The denominator is the total weight of the terms in the posting and the numerator is the weight of those your resume covers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does a longer resume score higher?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Length adds nothing if the extra words are not terms the posting asks for, and repeating a term earns it no second credit."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The two boxes stack, the report reads top to bottom, and the print and download buttons sit on the same screen."
-            }
-          }
-        ]
-      }
-    ]
+ "title": "Resume Match Checker – Free, Private, No Sign-Up",
+ "description": "Compare a resume with a job description in your browser and see a transparent keyword coverage score with required and preferred skills, missing keywords and highlighted matches.",
+ "h1": "Resume Match Checker",
+ "heroText": "Paste a resume and one job description, press Check match, and see which of the posting's terms your resume already covers. Plain text pastes work best — text copied out of a PDF is fine, but an image-only scan of a resume gives the checker nothing to read. You get a keyword coverage score written as a fraction, the required skills and preferred skills listed apart, the missing keywords spelled out, and the matches highlighted in both texts. Working through a posting before you rewrite? The [job description keyword extractor](/job-description-keyword-extractor/) pulls the term list out of one posting on its own.",
+ "ctas": [
+  {
+   "label": "Paste a resume and a job description to check the match",
+   "href": "/",
+   "primary": true
+  },
+  {
+   "label": "Try a sample",
+   "href": "/",
+   "primary": false
   }
+ ],
+ "sections": [
+  {
+   "id": "score-explained",
+   "title": "How the score is built",
+   "body": "Every term the posting uses carries a weight — required lines weigh more than preferred ones. The report prints the sum as a fraction (31/44), spells each missing term as the posting spells it, and marks every counted hit in both texts so you can confirm it is your own sentence.",
+   "items": [],
+   "table": {
+    "caption": "What the checker counts and what it ignores",
+    "columns": [
+     "Situation",
+     "What the checker does"
+    ],
+    "rows": [
+     {
+      "cells": [
+       "A term you repeat five times in your resume",
+       "Counted once: duplicates never raise the score"
+      ],
+      "status": "working",
+      "recordKey": "repeat-once",
+      "evidenceRefs": [
+       "ev_001"
+      ],
+      "observedAt": "2026-12-28",
+      "sourceUrl": "https://resumematchchecker.com/"
+     },
+     {
+      "cells": [
+       "C++ written next to C",
+       "Two separate terms; word boundaries keep them apart"
+      ],
+      "status": "working",
+      "recordKey": "boundary-cpp",
+      "evidenceRefs": [
+       "ev_001"
+      ],
+      "observedAt": "2026-12-28",
+      "sourceUrl": "https://resumematchchecker.com/"
+     },
+     {
+      "cells": [
+       "Java and JavaScript",
+       "Two separate terms; a mention of one does not credit the other"
+      ],
+      "status": "working",
+      "recordKey": "boundary-java",
+      "evidenceRefs": [
+       "ev_001"
+      ],
+      "observedAt": "2026-12-28",
+      "sourceUrl": "https://resumematchchecker.com/"
+     },
+     {
+      "cells": [
+       "A common alias of a skill",
+       "Matched to its usual form, such as Postgres for PostgreSQL"
+      ],
+      "status": "working",
+      "recordKey": "alias",
+      "evidenceRefs": [
+       "ev_001"
+      ],
+      "observedAt": "2026-12-28",
+      "sourceUrl": "https://resumematchchecker.com/"
+     },
+     {
+      "cells": [
+       "Job-posting boilerplate",
+       "Ignored: equal-opportunity lines, benefits and legal text add no terms"
+      ],
+      "status": "working",
+      "recordKey": "boilerplate",
+      "evidenceRefs": [
+       "ev_001"
+      ],
+      "observedAt": "2026-12-28",
+      "sourceUrl": "https://resumematchchecker.com/"
+     }
+    ]
+   }
+  },
+  {
+   "id": "local-privacy",
+   "title": "Nothing leaves your browser",
+   "body": "The comparison runs inside this tab: no account, no upload, no saved copy, no third-party script. Closing the tab ends the session, and changing either text clears the old score and its download.",
+   "items": [
+    {
+     "title": "Files are parsed on your machine",
+     "body": "A TXT file or a selectable-text PDF is read on your own machine — the PDF text layer comes out via [PDF.js](https://mozilla.github.io/pdf.js/). A scan with no text layer cannot be read; the page says so and hands you the paste box."
+    }
+   ]
+  },
+  {
+   "id": "honest-boundaries",
+   "title": "What it cannot tell you",
+   "body": "A term count is not a hiring verdict: no ATS ran here and no model read your resume, so the number says nothing about your interview odds — it comments on wording only, and it never invents a job, skill or date for you.",
+   "items": []
+  },
+  {
+   "id": "two-ways-to-use",
+   "title": "Two jobs on this site",
+   "body": "Checking a match and reading a posting are different tasks. The checker here compares the two texts; the [keyword extractor](/job-description-keyword-extractor/) answers the earlier question — what a posting is asking for at all — and turns each posting into an editable list you can copy into your notes.",
+   "items": []
+  },
+  {
+   "id": "remember",
+   "title": "What to change after reading the report",
+   "body": "Use the missing list as a checklist, not a to-do list you obey blindly.",
+   "items": [
+    {
+     "title": "Rewrite, do not pile on",
+     "body": "Where you can truthfully claim a missing skill, work it into the line that already describes that work — a skills list is the weakest proof."
+    },
+    {
+     "title": "Search your own text",
+     "body": "Before you blame the tool, run the browser find command for the exact string; a synonym you never typed cannot be matched in your favor."
+    },
+    {
+     "title": "Keep the posting's wording",
+     "body": "Use the term the posting used rather than a private abbreviation; the report follows the posting vocabulary."
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "question": "How many words does the score count?",
+   "answer": "It counts weighted terms rather than words. The denominator is the total weight of the terms in the posting and the numerator is the weight of those your resume covers, so a posting with forty terms and a resume covering half of them reads as a fraction near one half."
+  },
+  {
+   "question": "Does a longer resume score higher?",
+   "answer": "No. Length adds nothing if the extra words are not terms the posting asks for, and repeating a term earns it no second credit. The score moves only when you cover a new term from the posting."
+  },
+  {
+   "question": "Is the result the same as a recruiter's judgment?",
+   "answer": "It is not. A recruiter reads for seniority, fit and evidence, while this tool counts whether the words a posting asks for appear in your resume. The two answers can differ in either direction, which is why the score is labelled a heuristic."
+  },
+  {
+   "question": "Does it work on a phone?",
+   "answer": "Yes. The two boxes stack, the report reads top to bottom, and the print and download buttons sit on the same screen. A large PDF may take a moment to read on an older phone."
+  },
+  {
+   "question": "Does C++ match a posting that asks for C?",
+   "answer": "No. A match has to sit on a word boundary, so C, C++, Java and JavaScript, and SQL and NoSQL are all stored as separate terms. Common aliases are folded together instead: Postgres answers PostgreSQL, and JS answers JavaScript."
+  },
+  {
+   "question": "What in the posting is never counted?",
+   "answer": "Boilerplate that appears in nearly every posting — equal-opportunity lines, background checks and legal notices — is set aside, and so are salary ranges, benefits, application instructions, dates and the company name. The denominator holds job-relevant terms only. If a posting yields no recognizable terms, the report says so rather than printing a percentage over an empty denominator."
+  },
+  {
+   "question": "How does a term land in required or preferred?",
+   "answer": "The wording of the posting decides. Lines headed requirements, must have or minimum qualifications build the required list; nice to have, preferred or a plus build the preferred list at a lower weight. A posting that never marks either puts its skill lines in required by default, and the report warns you about it."
+  },
+  {
+   "question": "What if my PDF will not load?",
+   "answer": "A PDF with selectable text reads cleanly. A scan or phone photo is an image with no text to find, so the page says so plainly and keeps the paste box ready; a corrupt or half-written file is rejected the same way."
+  }
+ ],
+ "schema": {
+  "@context": "https://schema.org",
+  "@graph": [
+   {
+    "@type": "SoftwareApplication",
+    "@id": "https://resumematchchecker.com/#app",
+    "name": "Resume Match Checker",
+    "url": "https://resumematchchecker.com/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern browser",
+    "description": "Compares a resume with a job description in the browser and reports a transparent keyword coverage score with required and preferred terms, missing keywords and highlighted matches.",
+    "offers": {
+     "@type": "Offer",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    "publisher": {
+     "@type": "Organization",
+     "name": "Resume Match Checker"
+    }
+   },
+   {
+    "@type": "FAQPage",
+    "@id": "https://resumematchchecker.com/#faq",
+    "mainEntity": [
+     {
+      "@type": "Question",
+      "name": "How many words does the score count?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "It counts weighted terms rather than words. The denominator is the total weight of the terms in the posting and the numerator is the weight of those your resume covers."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does a longer resume score higher?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "No. Length adds nothing if the extra words are not terms the posting asks for, and repeating a term earns it no second credit."
+      }
+     },
+     {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+       "@type": "Answer",
+       "text": "Yes. The two boxes stack, the report reads top to bottom, and the print and download buttons sit on the same screen."
+      }
+     }
+    ]
+   }
+  ]
+ }
 }

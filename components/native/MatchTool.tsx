@@ -301,31 +301,34 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
             {t.sampleApply}
           </button>
         </div>
-        <div className="rmc-sample-grid">
-          <div>
-            <h3 className="rmc-sample-title">{t.sampleInput}</h3>
-            <pre className="rmc-sample-text">{sampleResume}</pre>
-            <pre className="rmc-sample-text">{samplePosting}</pre>
+        <details className="rmc-sample-details">
+          <summary className="rmc-sample-summary">{t.sampleSummary}</summary>
+          <div className="rmc-sample-grid">
+            <div>
+              <h3 className="rmc-sample-title">{t.sampleInput}</h3>
+              <pre className="rmc-sample-text">{sampleResume}</pre>
+              <pre className="rmc-sample-text">{samplePosting}</pre>
+            </div>
+            <div>
+              <h3 className="rmc-sample-title">{t.sampleOutput}</h3>
+              <p className="rmc-sample-score">
+                {t.matchScoreLabel}: <strong>{sampleReport.numerator}/{sampleReport.denominator}</strong>
+              </p>
+              <p>
+                {sampleReport.requiredMissing.length
+                  ? `${t.missingRequiredLabel}: ${sampleReport.requiredMissing.join(", ")}`
+                  : t.noMissing}
+              </p>
+              <p className="rmc-sample-matched">
+                {t.matchedLabel}:{" "}
+                {sampleReport.terms
+                  .filter((term) => term.matched)
+                  .map((term) => term.term)
+                  .join(", ")}
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="rmc-sample-title">{t.sampleOutput}</h3>
-            <p className="rmc-sample-score">
-              {t.matchScoreLabel}: <strong>{sampleReport.numerator}/{sampleReport.denominator}</strong>
-            </p>
-            <p>
-              {sampleReport.requiredMissing.length
-                ? `${t.missingRequiredLabel}: ${sampleReport.requiredMissing.join(", ")}`
-                : t.noMissing}
-            </p>
-            <p className="rmc-sample-matched">
-              {t.matchedLabel}:{" "}
-              {sampleReport.terms
-                .filter((term) => term.matched)
-                .map((term) => term.term)
-                .join(", ")}
-            </p>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
   );

@@ -594,9 +594,34 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.rmc-sample-summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 14px;
+  border: 1px solid var(--rmc-line);
+  border-radius: var(--rmc-radius);
+  display: inline-block;
+  list-style: none;
+}
+
+.rmc-sample-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rmc-sample-summary::after {
+  content: " ▸";
+}
+
+.rmc-sample-details[open] .rmc-sample-summary::after {
+  content: " ▾";
+}
+
+.rmc-sample-details > .rmc-sample-grid {
+  margin-top: 16px;
 }
 
 .rmc-sample-tag {
