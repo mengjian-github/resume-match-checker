@@ -208,7 +208,7 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
             >
               {ready ? t.check : t.checkNotReady}
             </button>
-            <button type="button" className="rmc-secondary" onClick={loadSample}>
+            <button type="button" className="rmc-secondary rmc-quiet" onClick={loadSample}>
               {t.sample}
             </button>
             {resume || posting ? (
@@ -297,7 +297,7 @@ export function MatchTool({ t, sampleResume, samplePosting }: Props) {
       <div className="rmc-sample" data-shipsite-sample="">
         <div className="rmc-sample-head">
           <span className="rmc-sample-tag">{t.sampleLabel}</span>
-          <button type="button" className="rmc-secondary" data-shipsite-sample-apply="" onClick={loadSample}>
+          <button type="button" className="rmc-secondary rmc-quiet" data-shipsite-sample-apply="" onClick={loadSample}>
             {t.sampleApply}
           </button>
         </div>

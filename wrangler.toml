@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_cefda984-4e0"
 NEXT_PUBLIC_SITE_URL = "https://prj-cefda984-4e0-resume-match-ch.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -44,6 +45,7 @@ database_name = "resume-match-checker"
 database_id = "86278786-de2b-4c44-838b-bf99e298a6a3"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_cefda984-4e0"
 NEXT_PUBLIC_SITE_URL = "https://prj-cefda984-4e0-resume-match-ch.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -69,5 +71,6 @@ database_name = "resume-match-checker"
 database_id = "86278786-de2b-4c44-838b-bf99e298a6a3"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_cefda984-4e0"
 NEXT_PUBLIC_SITE_URL = "https://prj-cefda984-4e0-resume-match-ch.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"

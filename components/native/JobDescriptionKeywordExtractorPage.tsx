@@ -1,5 +1,6 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { inline } from "../Layout";
 import { JdKeywordTool } from "./JdKeywordTool";
 import { ApprovedSections, FaqList, type SectionShape } from "./content-sections";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -30,7 +31,7 @@ export function JobDescriptionKeywordExtractorPage({ content, config }: NativeRo
           {heroText ? (
             <div className="rmc-lead">
               {heroText.split(/\n{2,}/).map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i}>{inline(p)}</p>
               ))}
             </div>
           ) : null}

@@ -1,5 +1,6 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { inline } from "../Layout";
 import { MatchTool } from "./MatchTool";
 import { ApprovedSections, FaqList, type SectionShape } from "./content-sections";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -32,7 +33,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           {heroText ? (
             <div className="rmc-lead">
               {heroText.split(/\n{2,}/).map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i}>{inline(p)}</p>
               ))}
             </div>
           ) : null}
