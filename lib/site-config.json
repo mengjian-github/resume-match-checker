@@ -1196,6 +1196,8 @@
     }
   ],
   "footerNote": "Resume Match Checker is an independent site, not affiliated with any applicant tracking system or job board. The score is a keyword-coverage heuristic, not an ATS verdict or a prediction of your hiring odds. Your documents are processed in your browser and never uploaded.",
+  "contactEmail": "hello@resumematchchecker.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-PD57KKMX7V",
     "clarity": "100eawdttod",
