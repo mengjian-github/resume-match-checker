@@ -256,6 +256,39 @@ async function handleContact(request, env) {
   return Response.json({ ok: true, id: row.id });
 }
 
+// First-party page events from the browser kit (page_view, task_start,
+// task_complete, export, extract_start, extract_complete, keywords_copied,
+// sample_loaded, …). One helper, insert only — no delete path.
+async function handleEvents(request, env) {
+  if (!env.DB) return Response.json({ ok: false, error: "storage_unavailable" }, { status: 503 });
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+  const name = typeof body.name === "string" ? body.name.slice(0, 40) : "";
+  if (!name || !/^[a-z][a-z0-9_]{1,39}$/.test(name)) {
+    return Response.json({ ok: false, error: "invalid_name" }, { status: 400 });
+  }
+  const path = typeof body.path === "string" ? body.path.slice(0, 200) : "/";
+  const props = body.props == null ? {} : body.props;
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+  let id = "evt_";
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  for (const byte of bytes) id += byte.toString(16).padStart(2, "0");
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, name, path, JSON.stringify(props ?? {}), new Date().toISOString(), sid).run();
+  } catch (err) {
+    console.error("event_insert_failed", err);
+    return Response.json({ ok: false, error: "storage_failed" }, { status: 500 });
+  }
+  return Response.json({ ok: true, id });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -264,6 +297,9 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     if (new URL(request.url).pathname === "/api/_site/contact" && request.method === "POST") {
       return handleContact(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/events" && request.method === "POST") {
+      return handleEvents(request, env);
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
