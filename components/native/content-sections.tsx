@@ -124,7 +124,7 @@ export function ApprovedSection({ section, band }: { section: SectionShape; band
   return (
     <Section id={section.id} title={section.title} band={band}>
       {paragraphs.map((p, i) => (
-        <p key={i}>{inline(p)}</p>
+        <p key={i} className={p.includes("\n") ? "content-preline" : undefined}>{inline(p)}</p>
       ))}
       {sectionSteps(section.steps)}
       {sectionItems(section.items)}

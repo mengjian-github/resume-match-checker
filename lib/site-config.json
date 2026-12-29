@@ -179,6 +179,17 @@
       "copyContractRef": "copy:eca48dcf8730a7120c2e73b4049f2403c7b875ec84fe8247367d15a8aa335a0f",
       "verdict": "not_applicable",
       "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/examples/",
+      "contentKey": "examples",
+      "role": "guide",
+      "title": "Tailored Resume Examples: Before & After with Match Checks",
+      "description": "Work through a real tailored resume example: what to change honestly for a job description, what never to add, and how to verify each edit with a match check.",
+      "index": true,
+      "navLabel": "Examples",
+      "lastModified": "2026-12-29",
+      "canonical": "/examples/"
     }
   ],
   "nav": [
@@ -189,6 +200,10 @@
     {
       "label": "Keyword extractor",
       "href": "/job-description-keyword-extractor/"
+    },
+    {
+      "label": "Examples",
+      "href": "/examples/"
     }
   ],
   "navGroups": [],

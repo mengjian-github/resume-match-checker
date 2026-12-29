@@ -42,6 +42,14 @@ export function JobDescriptionKeywordExtractorPage({ content, config }: NativeRo
               <FaqList items={faq} />
             </section>
           ) : null}
+          <section className="rmc-closing" aria-label="Related">
+            <h2 className="ss-section-title">See it worked through: tailored resume examples</h2>
+            <p>
+              Prefer to start from a worked pair? The tailored resume examples page walks a real
+              before-and-after and shows how each edit checks out.
+            </p>
+            <a className="rmc-secondary" href="/examples/">Browse tailored resume examples</a>
+          </section>
           <section className="rmc-closing">
             <h2 className="ss-section-title">{t.closingJdTitle}</h2>
             <p>{t.closingJdBody}</p>

@@ -961,3 +961,8 @@ p {
   font-size: 13px;
   color: var(--rmc-danger, #b3261e);
 }
+
+/* Approved copy blocks that carry their own line breaks (pasted documents). */
+.content-preline {
+  white-space: pre-line;
+}
