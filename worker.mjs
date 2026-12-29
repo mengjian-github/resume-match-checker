@@ -209,6 +209,42 @@ function randomId() {
   return out;
 }
 
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+// Server-only names are granted from verified payment records, never accepted from a page.
+const SERVER_ONLY_EVENTS = new Set(["checkout_started", "checkout_completed", "checkout_error", "purchase", "refund"]);
+
+async function handleEvents(request, env) {
+  if (!env.DB) return Response.json({ ok: false, error: "storage_missing" }, { status: 503 });
+  let body;
+  try { body = await request.json(); } catch { return Response.json({ ok: false, error: "bad_json" }, { status: 400 }); }
+  const items = Array.isArray(body?.events) ? body.events : [body];
+  if (items.length > 25) items.length = 25;
+  const rows = [];
+  for (const item of items) {
+    const name = String(item?.name ?? "");
+    if (!EVENT_NAME.test(name) || SERVER_ONLY_EVENTS.has(name)) continue;
+    const props = item?.props && typeof item.props === "object" ? item.props : {};
+    const sid = String(item?.sid ?? "");
+    rows.push([
+      "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join(""),
+      name,
+      String(item?.path ?? "/").slice(0, 200),
+      JSON.stringify(props).slice(0, 4000),
+      new Date().toISOString(),
+      /^[0-9a-f]{16}$/.test(sid) ? sid : "",
+    ]);
+  }
+  if (!rows.length) return Response.json({ ok: true, stored: 0 });
+  try {
+    const statement = "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)";
+    await env.DB.batch(rows.map((row) => env.DB.prepare(statement).bind(...row)));
+  } catch (error) {
+    console.error("events_insert_failed", error);
+    return Response.json({ ok: false, error: "storage_failed" }, { status: 500 });
+  }
+  return Response.json({ ok: true, stored: rows.length });
+}
+
 async function handleContact(request, env) {
   const origin = request.headers.get("Origin");
   const self = new URL(request.url).origin;
@@ -273,6 +309,9 @@ export default {
     if (siteApi) return siteApi;
     if (new URL(request.url).pathname === "/api/_site/contact" && request.method === "POST") {
       return handleContact(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/events" && request.method === "POST") {
+      return handleEvents(request, env);
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
