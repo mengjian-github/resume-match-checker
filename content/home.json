@@ -2,7 +2,7 @@
   "title": "Resume Match Checker – Free, Private, No Sign-Up",
   "description": "Compare a resume with a job description in your browser and see a transparent keyword coverage score with required and preferred skills, missing keywords and highlighted matches.",
   "h1": "Resume Match Checker",
-  "heroText": "Paste a resume and one job description, press Check match, and see which of the posting's terms your resume already covers. Resume Match Checker runs in your browser, so nothing is uploaded and there is no signup. You get a keyword coverage score written as a fraction, the required skills and preferred skills listed apart, the missing keywords spelled out, and the matches highlighted in both texts. Working through a posting before you rewrite? The [job description keyword extractor](/job-description-keyword-extractor/) pulls the term list out of one posting on its own.",
+  "heroText": "Paste a resume and one job description, press Check match, and see which of the posting's terms your resume already covers. Plain text pastes work best — text copied out of a PDF is fine, but an image-only scan of a resume gives the checker nothing to read. You get a keyword coverage score written as a fraction, the required skills and preferred skills listed apart, the missing keywords spelled out, and the matches highlighted in both texts. Working through a posting before you rewrite? The [job description keyword extractor](/job-description-keyword-extractor/) pulls the term list out of one posting on its own.",
   "ctas": [
     {
       "label": "Check match",

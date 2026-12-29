@@ -193,7 +193,9 @@ export function extractTerms(posting: string): {
   terms: MatchTerm[];
   noRequiredHeading: boolean;
 } {
-  const lines = meaningfulLines(posting);
+  // No line-level boilerplate drop here: segmentsOf drops boilerplate per
+  // segment, so "Requirements: Python, Docker." in a boilerplate line survives.
+  const lines = posting.split(/\r?\n/).filter((l) => l.trim().length >= 2);
   const ordered: { canonical: string; term: string; list: "required" | "preferred" | "nice" }[] = [];
   const seen = new Set<string>();
   let current: "required" | "preferred" | "nice" = "required";
