@@ -147,14 +147,20 @@ function canonicalMatch(canonical: string): RegExp {
   return new RegExp(`(?<![A-Za-z0-9+#])${esc}(?![A-Za-z0-9+#])`, "gi");
 }
 
-/** Split posting text into lines, dropping boilerplate lines. */
-function meaningfulLines(text: string): string[] {
-  return text.split(/\r?\n/).filter((line) => {
-    const t = line.trim();
-    if (t.length < 2) return false;
-    for (const re of BOILERPLATE) if (re.test(t)) return false;
-    return true;
-  });
+/** Split posting text into labelled segments, dropping blank/too-short lines
+ * and boilerplate segments (segment level, so a "Requirements: Python, Docker."
+ * segment on an EEO/salary line still survives). */
+function meaningfulLines(text: string): { label: string; line: string; text: string }[] {
+  const out: { label: string; line: string; text: string }[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (line.trim().length < 2) continue;
+    for (const seg of segmentsOf(line)) {
+      if (!seg.text.trim()) continue;
+      if (BOILERPLATE.some((b) => b.test(seg.text))) continue;
+      out.push({ label: seg.label, line, text: seg.text });
+    }
+  }
+  return out;
 }
 
 /** Split one physical line into labelled segments ("Requirements: A, B.
@@ -193,25 +199,20 @@ export function extractTerms(posting: string): {
   terms: MatchTerm[];
   noRequiredHeading: boolean;
 } {
-  // No line-level boilerplate drop here: segmentsOf drops boilerplate per
-  // segment, so "Requirements: Python, Docker." in a boilerplate line survives.
-  const lines = posting.split(/\r?\n/).filter((l) => l.trim().length >= 2);
+  // Boilerplate filtering happens per segment in meaningfulLines, so a labelled
+  // "Requirements: ..." segment on a boilerplate line is still extracted.
+  const segments = meaningfulLines(posting);
   const ordered: { canonical: string; term: string; list: "required" | "preferred" | "nice" }[] = [];
   const seen = new Set<string>();
   let current: "required" | "preferred" | "nice" = "required";
   let sawRequiredHeading = false;
   let sawPreferredHeading = false;
 
-  for (const line of lines) {
-    if (PREFERRED_HEADING.test(line)) sawPreferredHeading = true;
-    if (REQUIRED_HEADING.test(line)) sawRequiredHeading = true;
-    for (const seg of segmentsOf(line)) {
-      if (seg.label) current = listFor(seg.label, current);
-      // Boilerplate (EEO, salary, benefits) is dropped segment by segment,
-      // so a heading in the same line still yields its terms.
-      if (BOILERPLATE.some((b) => b.test(seg.text))) continue;
-      const body = seg.text;
-      if (!body.trim()) continue;
+  for (const seg of segments) {
+    if (PREFERRED_HEADING.test(seg.line)) sawPreferredHeading = true;
+    if (REQUIRED_HEADING.test(seg.line)) sawRequiredHeading = true;
+    if (seg.label) current = listFor(seg.label, current);
+    const body = seg.text;
     // Phrases first (longest first), then single words not inside a phrase.
     const covered: Array<[number, number]> = [];
     for (const phrase of [...PHRASES].sort((a, b) => b.length - a.length)) {
@@ -242,7 +243,6 @@ export function extractTerms(posting: string): {
         // canonicalOf strips it for matching, the label should too.
         ordered.push({ canonical, term: last[0].replace(/[.,;:!?"')]+$/, ""), list: current });
       }
-    }
     }
   }
 
