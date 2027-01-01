@@ -50,6 +50,16 @@ export function JobDescriptionKeywordExtractorPage({ content, config }: NativeRo
             </p>
             <a className="rmc-secondary" href="/examples/">Browse tailored resume examples</a>
           </section>
+          <section className="rmc-closing" aria-label="Related comparison">
+            <h2 className="ss-section-title">Comparing with Jobscan?</h2>
+            <p>
+              See the honest, dated comparison of Jobscan&apos;s ATS-style reports, formatting
+              checks and scan history with this free, in-browser keyword coverage checker.
+            </p>
+            <a className="rmc-secondary" href="/jobscan-alternative/">
+              Read the Jobscan alternative comparison
+            </a>
+          </section>
           <section className="rmc-closing">
             <h2 className="ss-section-title">{t.closingJdTitle}</h2>
             <p>{t.closingJdBody}</p>

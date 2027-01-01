@@ -1,0 +1,197 @@
+{
+  "title": "How Resume Matching Works: Transparent Keyword Coverage",
+  "description": "See exactly how the Resume Match Checker reads required and preferred terms from a job description, matches them in your resume and scores coverage as a visible fraction.",
+  "h1": "How Resume Matching Works",
+  "heroText": "The Resume Match Checker reads the job description, pulls out the terms it asks for, and checks which of them your resume actually contains. The score is a fraction with the evidence shown: every term, its list and whether your resume matched it. Here is the method in plain terms, using the tool's own sample pair.",
+  "ctas": [
+    {
+      "label": "Check your resume against a job description",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See tailored resume examples",
+      "href": "/examples/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-method",
+      "title": "The method: term coverage, shown as a fraction",
+      "body": "The checker works in two passes. First it reads the job description and lists the terms it asks for, each tagged with the list it came from (required, preferred or nice to have). Then it checks each term against your resume text. The score is the number of terms your resume matches divided by the total number of terms the posting asks for. Nothing is hidden: the report shows the fraction and every term with its matched or missing state.",
+      "items": [
+        {
+          "title": "Read the posting",
+          "body": "Lines are split into labelled segments (Requirements:, Preferred:, Nice to have:) and each segment is scanned for skill-like words and known multi-word phrases. A term is recorded once, the first time it appears, with the list it came from."
+        },
+        {
+          "title": "Sort terms into lists",
+          "body": "A heading such as Requirements or Qualifications, or an inline label like 'Preferred:' with terms on the same line, sets the list for the terms after it. Each term counts once in the fraction whichever list it is on. A posting with no requirements heading at all treats every term as required and shows a warning beside the score."
+        },
+        {
+          "title": "Match the resume",
+          "body": "Each term is searched in the resume with word boundaries and a small alias list (PostgreSQL matches postgres or psql; JavaScript matches js; Kubernetes matches k8s). A match through an alias is reported as the spelling your resume used."
+        },
+        {
+          "title": "Score the fraction",
+          "body": "Matched terms over total posting terms. It is a coverage fraction, not an ATS verdict and not a prediction of hiring odds."
+        }
+      ],
+      "table": {
+        "caption": "How the tool sorts posting terms into lists",
+        "columns": [
+          "List",
+          "How the tool recognises it"
+        ],
+        "rows": [
+          [
+            "Required",
+            "A Requirements / Qualifications heading, or a Required: or Requirements: label before the terms"
+          ],
+          [
+            "Preferred",
+            "A Preferred: label on the same line as the terms"
+          ],
+          [
+            "Nice to have",
+            "A Nice to have: label on the same line as the terms"
+          ],
+          [
+            "Anything left",
+            "Lines without a label stay in the last list named; before any heading the default is required"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: the tool's own sample pair",
+      "body": "The checker ships with one sample resume and one sample job description so you can try it in one click. Running the engine on that pair matches 15 of the 26 terms, a fraction of about 58%. The report lists 26 terms; your resume covers the ones marked matched and the missing ones are named so you can decide whether your own experience honestly supports them.",
+      "items": [
+        {
+          "title": "What the posting asks for",
+          "body": "The sample posting names 26 distinct terms, among them Operations, Analyst, recurring, reporting, Excel, pivot, tables, lookups, dashboards, SQL, querying, Tableau, stakeholder, communication, knowledge base writing, process and documentation."
+        },
+        {
+          "title": "What the sample resume covers",
+          "body": "The sample resume matches 15 of those 26 terms, including Excel, pivot, tables, dashboards, SQL, querying, Tableau, reporting, stakeholder, communication and knowledge base writing."
+        },
+        {
+          "title": "What it flags as missing",
+          "body": "Terms the sample resume does not contain stay listed as missing, so the gap is visible in the posting's own words rather than hidden inside a single number."
+        }
+      ],
+      "table": {
+        "caption": "The sample pair's score",
+        "columns": [
+          "Measure",
+          "Sample value"
+        ],
+        "rows": [
+          [
+            "Posting terms found",
+            "26"
+          ],
+          [
+            "Matched terms (numerator)",
+            "15"
+          ],
+          [
+            "Total posting terms (denominator)",
+            "26"
+          ],
+          [
+            "Coverage fraction",
+            "15 / 26 ≈ 58%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "boilerplate-and-duplicates",
+      "title": "Boilerplate is ignored and duplicates collapse",
+      "body": "Job postings carry lines that are not requirements: equal-opportunity statements, affirmative-action and disability accommodation notices, salary and compensation lines, benefits such as insurance, 401(k), dental, vision, medical, paid time off and parental leave, apply-now prompts, requisition numbers, employment type and dates. The checker drops a line that matches any of those patterns before pulling terms from it, so words like 'benefits' or 'diversity' never become requirements. Take the tool's own sample posting and paste a standard benefits and equal-opportunity paragraph under it: the term list stays at the same 26 terms and the score stays 15 / 26.",
+      "items": [
+        {
+          "title": "Duplicates count once",
+          "body": "The sample posting says Operations and Analyst twice, in the title and in the about-the-role sentence. Each appears once in the term list with a repetition count, so repeating a word in your resume gains no extra weight."
+        },
+        {
+          "title": "First mention keeps its list",
+          "body": "When a term appears more than once, the first occurrence decides its position and its list; later mentions only raise the count."
+        },
+        {
+          "title": "Labels travel with their terms",
+          "body": "Put the label on the same line as the terms, as in 'Preferred: Tableau, Python'. In the tool's own sample the label sits on a line of its own, so all 26 terms are read as required; that is why the sample report shows every term in the required list."
+        }
+      ]
+    },
+    {
+      "id": "term-boundaries",
+      "title": "Term boundaries: C++ is not C#, SQL is not NoSQL",
+      "body": "Matching respects token boundaries. A token runs from a letter through letters, digits and the joins skills are written with (+ # / - .), and a term only matches when the characters on either side are not part of another token. That keeps genuinely different requirements apart: C++ does not match C or C#, C# does not match C, SQL does not match NoSQL, and Java does not match JavaScript. A resume that lists C# and NoSQL against a posting asking for C++ and SQL scores zero on those terms, as it should.",
+      "table": {
+        "caption": "A posting asking for C++, SQL and Java against a resume listing C#, NoSQL and JavaScript",
+        "columns": [
+          "Posting term",
+          "Resume text",
+          "Result"
+        ],
+        "rows": [
+          [
+            "C++",
+            "C#",
+            "Missing"
+          ],
+          [
+            "SQL",
+            "NoSQL",
+            "Missing"
+          ],
+          [
+            "Java",
+            "JavaScript",
+            "Missing"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "limits",
+      "title": "What this is, and what it is not",
+      "body": "This is a transparent heuristic. It reads words and phrases, not meaning: it cannot tell whether your experience is deep, recent or relevant, it does not read formatting, and it does not simulate any company's applicant tracking system. A high coverage fraction is not a pass and a low one is not a rejection; it is a checklist of the posting's own words so you can see where your resume is silent. Only you can decide whether a missing term describes work you actually did.",
+      "items": [
+        {
+          "title": "No ATS verdict, no hiring odds",
+          "body": "The fraction never predicts an interview or an offer. Recruiters, other candidates, timing and process decide those; the checker only counts term coverage."
+        },
+        {
+          "title": "Never invent what you did not do",
+          "body": "Treat a missing term as a writing prompt: if the experience is real, say it in the posting's words; if it is not, leave it out."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the resume match score an ATS score?",
+      "answer": "No. It is a transparent keyword-coverage fraction computed in your browser: matched posting terms divided by total posting terms. It does not simulate an applicant tracking system and it never predicts hiring odds."
+    },
+    {
+      "question": "How are required and preferred terms told apart?",
+      "answer": "The checker reads headings such as Requirements or Qualifications as required, and inline labels like 'Preferred:' or 'Nice to have:' on the same line as the terms. If a posting has no requirements heading at all, every term is treated as required and a warning appears beside the score."
+    },
+    {
+      "question": "Why does the sample report list every term as required?",
+      "answer": "In the tool's own sample posting the word Preferred sits on a line of its own, without terms beside it. The checker switches lists from inline labels with terms on the same line, so the sample's 26 terms are all read as required and the fraction is 15 / 26."
+    },
+    {
+      "question": "Does repeating a keyword in my resume raise the score?",
+      "answer": "No. Each posting term is counted once, and a repetition only records how many times the posting used it. Duplicates collapse, so padding a resume with repeated words changes nothing."
+    },
+    {
+      "question": "Are equal-opportunity and benefits lines counted as keywords?",
+      "answer": "No. Lines that read as equal-opportunity statements, benefits, salary, apply-now prompts, requisition numbers or dates are dropped before terms are extracted. The list of patterns is fixed and known, so it can occasionally miss an unusual phrasing; check the report's term list if a word looks out of place."
+    }
+  ]
+}

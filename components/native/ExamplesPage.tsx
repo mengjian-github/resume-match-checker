@@ -45,6 +45,17 @@ export function ExamplesPage({ content, config }: NativeRouteProps) {
         </section>
         <div className="site-container page-column">
           <ApprovedSections sections={sections} />
+          <section className="rmc-closing" aria-label="Related comparison">
+            <h2 className="ss-section-title">Comparing checker tools?</h2>
+            <p>
+              See how this free, in-browser keyword coverage check compares with Jobscan&apos;s
+              ATS-style reports, formatting checks and scan history, and when another tool fits
+              better.
+            </p>
+            <a className="rmc-secondary" href="/jobscan-alternative/">
+              Read the Jobscan alternative comparison
+            </a>
+          </section>
         </div>
       </main>
       <SiteFooter config={config} />

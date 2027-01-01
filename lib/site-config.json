@@ -190,6 +190,28 @@
       "navLabel": "Examples",
       "lastModified": "2026-12-29",
       "canonical": "/examples/"
+    },
+    {
+      "path": "/jobscan-alternative/",
+      "contentKey": "jobscan-alternative",
+      "role": "compare",
+      "title": "Jobscan Alternative: Free, Private Resume Match Checker",
+      "description": "Compare Jobscan with Resume Match Checker: a free, anonymous keyword-coverage check that runs in your browser, with no upload and no account.",
+      "index": true,
+      "navLabel": "Jobscan alternative",
+      "lastModified": "2026-12-31",
+      "canonical": "/jobscan-alternative/"
+    },
+    {
+      "path": "/how-resume-matching-works/",
+      "contentKey": "how-resume-matching-works",
+      "role": "guide",
+      "title": "How Resume Matching Works: Transparent Keyword Coverage",
+      "description": "See exactly how the Resume Match Checker reads required and preferred terms from a job description, matches them in your resume and scores coverage as a visible fraction.",
+      "index": true,
+      "navLabel": "How matching works",
+      "lastModified": "2026-12-31",
+      "canonical": "/how-resume-matching-works/"
     }
   ],
   "nav": [
@@ -204,6 +226,14 @@
     {
       "label": "Examples",
       "href": "/examples/"
+    },
+    {
+      "label": "Jobscan alternative",
+      "href": "/jobscan-alternative/"
+    },
+    {
+      "label": "How matching works",
+      "href": "/how-resume-matching-works/"
     }
   ],
   "navGroups": [],
@@ -1187,8 +1217,16 @@
           "href": "/job-description-keyword-extractor/"
         },
         {
+          "label": "Jobscan alternative",
+          "href": "/jobscan-alternative/"
+        },
+        {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "How matching works",
+          "href": "/how-resume-matching-works/"
         }
       ]
     },
