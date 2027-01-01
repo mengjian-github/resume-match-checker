@@ -11,7 +11,7 @@ function SampleReport() {
   const report = matchResume({ resume: sampleResume, posting: samplePosting });
   const matched = report.terms.filter((term) => term.matched);
   const missing = report.terms.filter((term) => !term.matched);
-  const percent = Math.round(report.fraction * 100);
+  const percent = Math.round((report.fraction ?? 0) * 100);
 
   return (
     <section className="content-section" id="sample-report" aria-labelledby="sample-report-h2">
