@@ -10,6 +10,7 @@ import { CookiesPage } from "./CookiesPage";
 import { ExamplesPage } from "./ExamplesPage";
 import { JobDescriptionKeywordExtractorPage } from "./JobDescriptionKeywordExtractorPage";
 import { JobscanAlternativePage } from "./JobscanAlternativePage";
+import { HowResumeMatchingWorksPage } from "./HowResumeMatchingWorksPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { TermsPage } from "./TermsPage";
 
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/examples/": ExamplesPage,
+  "/how-resume-matching-works/": HowResumeMatchingWorksPage,
   "/job-description-keyword-extractor/": JobDescriptionKeywordExtractorPage,
   "/jobscan-alternative/": JobscanAlternativePage,
   "/privacy/": PrivacyPage,
