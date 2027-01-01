@@ -1,0 +1,104 @@
+{
+  "title": "Jobscan Alternative: Free, Private Resume Match Checker",
+  "description": "Compare Jobscan with Resume Match Checker: a free, anonymous keyword-coverage check that runs in your browser, with no upload and no account.",
+  "h1": "Jobscan Alternative: A Free, In-Browser Resume Keyword Check",
+  "heroText": "Jobscan is an established service with ATS-style resume-to-job-description match reports, formatting checks and scan history; this Jobscan alternative is free, anonymous and runs in your browser with no upload and no account. Here is where Jobscan wins, where this checker fits, and how to compare the same pair yourself. Competitor facts checked 2026-12-28.",
+  "ctas": [
+    {
+      "label": "Open the Resume Match Checker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Extract job description keywords",
+      "href": "/job-description-keyword-extractor/"
+    },
+    {
+      "label": "See tailored resume examples",
+      "href": "/examples/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-jobscan-is-stronger",
+      "title": "Where Jobscan is stronger",
+      "body": "Formatting checks and scan history are the two documented Jobscan capabilities this checker does not offer. Our competitor research for this page was checked 2026-12-28 and records those features alongside ATS-style resume-to-job-description match reports. It does not document current prices, free-tier limits, storage or tracking, and this page makes no guesses about them.\n\nA formatting check matters when you want a second opinion on how a resume is laid out before you send it. Scan history matters when you are testing several versions of the same resume and want to see how earlier scans compared. If either workflow is central to your search, Jobscan is the stronger choice on those capabilities. A Jobscan alternative should say that plainly rather than pretend the gap does not exist.\n\nWhat the research does not establish is how those features behave in detail, what they cost today or what limits apply. Treat any detail beyond the documented capabilities as unknown here.",
+      "items": [
+        {
+          "title": "When formatting checks earn their place",
+          "body": "A formatting check is useful when layout, section order or visual parsing is part of what you want reviewed. This checker reads text and reports keyword coverage; it does not review formatting."
+        },
+        {
+          "title": "When scan history earns its place",
+          "body": "Scan history is useful when you want a record of earlier versions. This checker does not keep a scan history."
+        },
+        {
+          "title": "What stays unknown",
+          "body": "The research note, checked 2026-12-28, documents the Jobscan features named above. It does not document Jobscan pricing, free-tier limits, storage or tracking. Those details are left unknown rather than filled in."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get-here",
+      "title": "What you get here: a transparent keyword-coverage check",
+      "body": "At /, paste a resume and one job description into the two fields, then run the check. This Jobscan alternative returns a transparent match score for keyword coverage. The score is shown as a fraction with a numerator (the weight covered) and a denominator (total weight), so you can recompute it from the skill list instead of trusting a headline percentage.\n\nThe report separates required skills from preferred skills, lists missing keywords, and highlights evidence in both documents: the terms found in the resume and the terms requested by the job description. That lets you see not only that a word appears, but where it appears. Matching is boundary-safe: C++ is not treated as C, Java is not treated as JavaScript, and SQL is not treated as NoSQL. A repeated keyword is counted once, so pasting the same term into several bullets does not add credit.\n\nThe score is a weighted keyword-coverage heuristic. It is not an ATS verdict, it does not reproduce any employer's screening system, and it does not predict whether you will be hired. Use it to find gaps and evidence before you edit, not as a pass/fail ruling.\n\nOptional text PDF import is available for text-based PDFs. A scanned PDF is identified and you are guided to paste the text instead; the tool does not perform OCR. Print and text reports let you keep the run's output, and editing the inputs invalidates the old result and export.\n\n| Capability | Resume Match Checker | Jobscan (research checked 2026-12-28) |\n|---|---|---|\n| Resume-to-job-description match | Transparent weighted coverage fraction | ATS-style match reports |\n| Score evidence | Numerator, denominator, highlighted evidence in both documents | Not documented in the research |\n| Skill grouping | Required vs preferred, plus missing keywords | Not documented in the research |\n| Formatting checks | No | Yes |\n| Scan history | No | Yes |\n| Resume upload | No; documents stay in the browser | Not documented in the research |\n| Input | Paste text; optional text PDF import; scanned PDFs are not OCR'd | Not documented in the research |\n| Report output | Print and text download | Not documented in the research |"
+    },
+    {
+      "id": "pricing-and-free-limits",
+      "title": "Pricing and free limits",
+      "body": "This Jobscan alternative is free. There is no account, no quota and no paid tier. Because parsing, matching, highlighting and reporting happen locally in your browser, a check has no server cost to pass on and no subscription to sell. You can run it as often as you like.\n\nJobscan's current prices and free-tier limits are not documented in the research used for this page, checked 2026-12-28, so no numbers are quoted here. For current terms, read Jobscan's own site. Do not assume a free plan includes formatting checks or scan history; the research does not document the free-tier details.\n\nWhat free means in practice here is simple: no payment screen, no trial timer and no weekly count to watch. There is also no saved account workspace. If you want a record of a run, use the print or text report for that run. Because there is no account, a Jobscan alternative that runs locally avoids the sign-up step entirely.\n\nThe contrast is about what is documented, not about guessing. This page can state its own price and limits because they are part of the checker's design. It cannot state Jobscan's current price or free-tier limits because the research does not record them. That is why the honest comparison sends you to Jobscan for its commercial terms instead of quoting an out-of-date figure."
+    },
+    {
+      "id": "privacy-difference",
+      "title": "Privacy: documents stay in your browser",
+      "body": "Resume Match Checker keeps the two documents in the browser. Your resume and job description are not uploaded, stored or tracked. The page does not write inputs to local storage, cookies or URL parameters, and it loads no third-party scripts, fonts or tracking code. That is the privacy difference that matters for a Jobscan alternative: the check can run without sending the text to a server or creating an account.\n\nYou can verify the local claim yourself. Open the browser's network panel, paste a short test pair and run the check. Watch for requests that contain your resume or job-description text; a local check should not produce one. Because the tool does not save inputs to local storage or cookies, closing the page clears the working text from the page.\n\nOur research note, checked 2026-12-28, documents Jobscan's match reports, formatting checks and scan history. It does not document Jobscan's registration, upload, storage or tracking details. This page therefore makes no claim about what Jobscan stores or tracks. For online checkers generally, registration and upload steps vary; the research used here does not document those steps well enough to describe them, so they are left unstated rather than guessed.\n\nThe practical advice is to judge each tool by what you can observe. Here you can watch the network panel and see that the check stays local. For any other service, read its own privacy terms and test its flow with a non-sensitive sample before you paste a full resume. The Jobscan alternative described here is designed so that the sensitive step — comparing your document with a job description — does not require an upload."
+    },
+    {
+      "id": "who-should-choose",
+      "title": "Who should choose, and how to compare fairly",
+      "body": "Choose this Jobscan alternative when you want a free, anonymous check that runs in your browser, shows the arithmetic behind the score, and does not ask you to create an account or upload a document. It fits a candidate who is about to apply to one specific role and wants to see which required and preferred terms are present, which are missing, and where the evidence sits in both texts.\n\nChoose a Jobscan-style report when formatting checks or scan history are the reason you are comparing tools. Those are the documented areas where Jobscan is stronger. If you need both a formatting review and a keyword-coverage audit, run both rather than treating one as a substitute for the other.\n\nFor a fair comparison, use the same resume and job-description pair in both tools. Keep the pair unchanged between runs. Then ask whether the score shows its evidence: a numerator, a denominator, highlighted terms and a missing-keyword list. A headline percentage without those pieces is harder to audit. Do not compare two tools' percentages as if they share a scale; their keyword sets and denominators can differ.",
+      "items": [
+        {
+          "title": "Choose the in-browser check when",
+          "body": "You want the check to stay in the browser and the score to expose its covered weight, total weight, missing keywords and highlighted evidence. You are willing to edit the resume yourself after seeing the gaps."
+        },
+        {
+          "title": "Choose Jobscan when",
+          "body": "Formatting checks or scan history are part of your workflow. Those capabilities are documented in the research checked 2026-12-28; this checker does not offer them."
+        },
+        {
+          "title": "Run the fair test",
+          "body": "Use one pair, record the fraction, inspect the evidence and compare only what each tool actually reports. Do not treat either score as a hiring prediction."
+        }
+      ]
+    },
+    {
+      "id": "worked-example-operations-analyst",
+      "title": "Worked example: the operations analyst sample",
+      "body": "The live build includes a sample pair for an operations analyst. Use it to verify the interface before you paste your own documents. Open /, choose Try a sample, then choose Check match. The checked output is 15/26 with 11 missing terms. For this Jobscan alternative example, this page does not reprint the sample text or name the individual required and preferred skills, because the live result is the source for those labels, the highlights in both documents and the report's text download. Read those details in the result itself.",
+      "items": [
+        {
+          "title": "Steps that reproduce the output",
+          "body": "Go to /, select Try a sample, then select Check match. The operations analyst pair loads from the sample control. The result should show 15/26 and a missing list with 11 terms. Download the text report if you want to keep the exact output from that run."
+        },
+        {
+          "title": "What the fraction means",
+          "body": "15/26 is the weighted coverage fraction: 15 covered weight out of 26 total weight. The 11 missing terms are keywords the report marks absent. The live report also separates required from preferred skills and highlights evidence in both documents; use those labels rather than copying them from this page."
+        },
+        {
+          "title": "Limitations of this example",
+          "body": "The sample checks the interface and its arithmetic; it does not evaluate your resume. The score is a keyword-coverage heuristic, not an ATS verdict or a hiring probability. If you edit the sample text, the denominator can change."
+        },
+        {
+          "title": "Troubleshooting if the numbers differ",
+          "body": "If the denominator is not 26, reload or choose Try a sample again and avoid pasting headings or instructions into either field. If the missing count is not 11, confirm that you ran Check match after loading the sample and did not edit the text. If highlights look absent, check that both fields contain text; the report needs both documents to show evidence in both."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Next steps",
+      "body": "Run the match checker at / with your resume and one job description. If you want to edit the keyword list first, extract keywords from the job description at /job-description-keyword-extractor/. To see honest revisions and why some gaps stay missing, read the tailored resume examples at /examples/. These pages are the practical next steps from this Jobscan alternative: check coverage, inspect evidence, then make only changes you can support."
+    }
+  ]
+}
