@@ -520,3 +520,75 @@ function exampleReady() {
   } catch { return; }
   track("sample_share_opened", { sample_code: code }, { kit: true, path: "/" });
 }
+
+// ---- Canonical conversion-funnel steps (Change 转化整改) ----
+// Eight named steps from a visit to a confirmed payment, each with a
+// session-wide idempotency key (memory + sessionStorage): firing the same
+// step with the same key again is a no-op, so a visitor re-running the
+// same tool session never double-counts a step. `payment` has no page
+// path at all: it reports only a key carried by a provider-confirmed
+// callback, and `checkout_initiated` only an actually opened https
+// checkout session, so a sales pause (a non-purchasable card) can never
+// fabricate a checkout or payment success.
+export const FUNNEL_STEPS = ["visit", "tool_start", "tool_complete", "result_ready", "paywall_view", "purchase_click", "checkout_initiated", "payment"] as const;
+export type FunnelStepName = (typeof FUNNEL_STEPS)[number];
+
+const firedSteps = new Set<string>();
+const STEP_KEY = /^[0-9a-zA-Z_.:-]{1,80}$/;
+function stepSeen(step: string, key: string): boolean {
+  const id = `shipsite_step:${step}:${key}`;
+  if (firedSteps.has(id)) return true;
+  try { if (sessionStorage.getItem(id) === "1") { firedSteps.add(id); return true; } } catch { /* storage unavailable */ }
+  return false;
+}
+function stepMark(step: string, key: string): void {
+  const id = `shipsite_step:${step}:${key}`;
+  firedSteps.add(id);
+  try { sessionStorage.setItem(id, "1"); } catch { /* storage unavailable */ }
+}
+function funnelStep(step: FunnelStepName, runKey: string, props: Props = {}): boolean {
+  if (!mayReport()) return false;
+  const key = STEP_KEY.test(runKey) ? runKey : "";
+  if (!key || stepSeen(step, key)) return false;
+  stepMark(step, key);
+  const attempt = attemptId();
+  track(step, attempt ? { ...props, attempt_id: attempt } : props, { kit: true });
+  return true;
+}
+const stepKeyFor = (extra: string) => `${win()?.location.pathname || "/"}|${extra}`;
+
+/** The visit step: once per session per path. */
+export function reportFunnelVisit(path = stepKeyFor("visit")): boolean {
+  return funnelStep("visit", path);
+}
+/** Tool started. `runKey` defaults to this page load's attempt, so repeating the same tool session reports once. */
+export function reportFunnelToolStart(runKey = attemptId(), props: Props = {}): boolean {
+  return funnelStep("tool_start", runKey, props);
+}
+/** The tool's run finished (result computed). Same session idempotency as the start step. */
+export function reportFunnelToolComplete(runKey = attemptId(), props: Props = {}): boolean {
+  return funnelStep("tool_complete", runKey, props);
+}
+/** The result was produced and shown to the visitor. */
+export function reportFunnelResultReady(runKey = attemptId(), props: Props = {}): boolean {
+  return funnelStep("result_ready", runKey, props);
+}
+/** The paywall card was shown. Fires once per card per session. */
+export function reportFunnelPaywallView(props: Props = {}): boolean {
+  return funnelStep("paywall_view", stepKeyFor("card"), props);
+}
+/** The buy button was pressed. During a sales pause the card shows as not purchasable, so nothing calls this. */
+export function reportFunnelPurchaseClick(props: Props = {}): boolean {
+  return funnelStep("purchase_click", stepKeyFor("card"), props);
+}
+/** Reports only an actually opened https checkout session; a paused sale has no session URL, so it never reports. */
+export function reportFunnelCheckoutInitiated(sessionUrl: string, props: Props = {}): boolean {
+  try { if (new URL(sessionUrl, location.href).protocol !== "https:") return false; } catch { return false; }
+  return funnelStep("checkout_initiated", sessionUrl, props);
+}
+/** Reports only a provider-confirmed callback event. No page interaction, timer or retry can construct a confirmation. */
+export function reportFunnelPayment(confirmation: { provider?: string; eventId?: string } | null | undefined, props: Props = {}): boolean {
+  const eventId = String(confirmation?.eventId ?? "");
+  if (confirmation?.provider !== "provider-callback" || !/^[0-9a-zA-Z_.:-]{6,}$/.test(eventId)) return false;
+  return funnelStep("payment", eventId, props);
+}
