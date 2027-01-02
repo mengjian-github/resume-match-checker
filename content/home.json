@@ -292,6 +292,36 @@
       ]
     }
   ],
+  "planTrust": {
+    "valueTitle": "What a plan adds",
+    "valueLead": "The checker on this page is free and runs entirely in your browser. If a paid plan is offered, its price and the exact entitlements it covers are stated on its own checkout before you pay — nothing about the free tool changes.",
+    "points": [
+      {
+        "title": "The free tool stays free",
+        "body": "Every comparison on this page is computed locally in your browser. No resume or job description leaves your device, and there is no account or cost to run a check."
+      },
+      {
+        "title": "The sample is verifiable",
+        "body": "The worked sample below is computed live by the same code the tool runs. Paste the sample resume and posting into the checker and you get the same fraction and the same missing-term lists."
+      },
+      {
+        "title": "Purchases are paused",
+        "body": "Checkout is temporarily unavailable, so no plan can be bought right now. When buying resumes, the price and terms are shown at checkout before any payment is taken."
+      }
+    ],
+    "refundFaqTitle": "Refunds and cancelling",
+    "refundFaq": [
+      {
+        "question": "How do refunds work?",
+        "answer": "Payments are taken by the payment processor shown at checkout, under that processor's own rules. If a charge went through while you meant to cancel, contact us through this site with your receipt and we will review it against those rules. No refund window beyond what the checkout states is promised on this page."
+      },
+      {
+        "question": "How do I cancel?",
+        "answer": "Cancel in the account area of the payment processor used at checkout. Cancelling stops future charges; access runs to the end of the period already paid for. Closing this page or clearing your browser does not cancel a subscription."
+      }
+    ],
+    "sampleTitle": "A worked sample you can re-run"
+  },
   "sections_tail": null,
   "faq": [
     {

@@ -36,6 +36,9 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { reportFunnelPaywallView, reportFunnelPurchaseClick } from "../lib/shipsite-events";
+import { matchResume } from "../lib/resume-match";
+import { sampleResume, samplePosting } from "../lib/sample-texts";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
 
@@ -217,12 +220,40 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
   return <Tag id={id} style={look.title}>{children}</Tag>;
 }
 
-function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+function Checkout({ moment, offer, marks, purchasable = true }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks; purchasable?: boolean }) {
+  // paywall_view: once per session per page, when the button first enters the
+  // viewport (reportFunnelPaywallView is idempotent across the session).
+  const viewRef = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => {
+    if (typeof IntersectionObserver !== "function") { reportFunnelPaywallView({ moment }); return; }
+    const node = viewRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        reportFunnelPaywallView({ moment });
+        observer.disconnect();
+      }
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [moment]);
+  if (!purchasable) {
+    // Sales pause: a disabled, non-navigating display state. No href and no
+    // data-shipsite-cta / data-shipsite-checkout marks, so no checkout can be
+    // started and no checkout or payment success can be fabricated.
+    return (
+      <span ref={viewRef} style={{ display: "grid", gap: "4px" }}>
+        <button type="button" disabled aria-disabled="true" style={{ ...look.button, cursor: "not-allowed" }}>{offer.button}</button>
+        {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
+      </span>
+    );
+  }
   return (
-    <>
-      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+    <span ref={viewRef} style={{ display: "grid", gap: "4px" }}>
+      <a href={offer.href} rel="nofollow" {...ctaMarks(moment, offer, marks)} style={look.button}
+        onClick={() => { reportFunnelPurchaseClick({ moment }); }}>{offer.button}</a>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
-    </>
+    </span>
   );
 }
 
@@ -231,6 +262,8 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
 export type OfferCardProps = Marks & {
   /** The result, the export or download, or a return visit. */
   moment?: "result" | "export" | "return";
+  /** Sales pause: the button renders disabled with no checkout path. */
+  purchasable?: boolean;
   offer: PaywallOffer;
   /** The pain just met or the value just felt, in one line. */
   title: string;
@@ -241,7 +274,7 @@ export type OfferCardProps = Marks & {
   headingLevel?: HeadingLevel;
 };
 
-export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
+export function OfferCard({ moment = "result", offer: source, title, bullets, workaround, headingLevel = 3, purchasable = true, ...marks }: OfferCardProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot(moment, marks.experiment, !!offer && !!title?.trim());
   const titleId = useTitleId();
@@ -251,7 +284,7 @@ export function OfferCard({ moment = "result", offer: source, title, bullets, wo
     <section aria-labelledby={titleId} {...cardMarks(moment, offer, marks)} style={look.card}>
       <Title level={headingLevel} id={titleId}>{title}</Title>
       {shown.length ? <ul style={look.list}>{shown.map((line) => <li key={line}>{line}</li>)}</ul> : null}
-      <Checkout moment={moment} offer={offer} marks={marks} />
+      <Checkout moment={moment} offer={offer} marks={marks} purchasable={purchasable} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </section>
   );
@@ -292,11 +325,13 @@ export type WaitCompareProps = Marks & {
   headingLevel?: HeadingLevel;
   /** The full card instead of the light line; the wait stays soft unless a reliable experiment says otherwise. */
   strong?: boolean;
+  /** Sales pause: the button renders disabled with no checkout path. */
+  purchasable?: boolean;
   /** The light line's close control's accessible name ("Hide"); the line is dismissible only with it. */
   dismissLabel?: string;
 };
 
-export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, ...marks }: WaitCompareProps) {
+export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, freeLabel, paidLabel, lang, formatSeconds, headingLevel = 3, strong = false, dismissLabel, purchasable = true, ...marks }: WaitCompareProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot("wait", marks.experiment, !!offer && !!title?.trim() && waitIsComparable(freeSeconds, paidSeconds));
   const titleId = useTitleId();
@@ -311,7 +346,7 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
     return (
       <p id={titleId} {...cardMarks("wait", offer, marks)} style={look.line}>
         <span>{title} · {freeLabel} {say(free)} · {paidLabel} {say(paid)}</span>
-        <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link}>{offer.button}</a>
+        {purchasable ? <a href={offer.href} rel="nofollow" {...ctaMarks("wait", offer, marks)} style={look.link} onClick={() => { reportFunnelPurchaseClick({ moment: "wait" }); }}>{offer.button}</a> : null}
         {offer.terms ? <span>{offer.terms}</span> : null}
         {dismissLabel ? <button type="button" style={look.close} aria-label={dismissLabel} onClick={hide}>×</button> : null}
       </p>
@@ -332,7 +367,7 @@ export function WaitCompare({ offer: source, title, freeSeconds, paidSeconds, fr
           <span aria-hidden="true" style={look.track}><span style={fill(paid / free)} /></span>
         </div>
       </dl>
-      <Checkout moment="wait" offer={offer} marks={marks} />
+      <Checkout moment="wait" offer={offer} marks={marks} purchasable={purchasable} />
     </section>
   );
 }
@@ -373,9 +408,11 @@ export type LimitCardProps = Marks & {
   formatValue?: (value: number) => string;
   /** The card's id, for the control's aria-describedby. */
   id?: string;
+  /** Sales pause: the button renders disabled with no checkout path. */
+  purchasable?: boolean;
 };
 
-export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, purchasable = true, ...marks }: LimitCardProps) {
   const offer = checkoutOffer(source);
   const mine = useMomentSlot("limit", marks.experiment, !!offer && !!title?.trim()
     && allowanceIsComparable(limit) && (limit.paid !== null || !!unlimitedLabel?.trim()));
@@ -395,7 +432,7 @@ export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, u
           <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
         </div>
       </dl>
-      <Checkout moment="limit" offer={offer} marks={marks} />
+      <Checkout moment="limit" offer={offer} marks={marks} purchasable={purchasable} />
       {workaround?.trim() ? <p style={look.aside}>{workaround}</p> : null}
     </div>
   );
@@ -533,5 +570,76 @@ export function BottomSheet({ moment, open, onClose, notNowLabel, keepClear, pho
       <SheetTitleContext.Provider value={titleId}>{children}</SheetTitleContext.Provider>
       <button type="button" style={look.dismiss} onClick={dismiss}>{notNowLabel}</button>
     </div>
+  );
+}
+
+// ---- Plan value, a publicly verifiable sample, and refund/cancel FAQ ----
+// Rendered under the plan card. Value copy and refund/cancel answers come
+// from content/home.json (planTrust, passed as props by the page); the
+// sample's numbers are computed here by lib/resume-match.ts — exactly the
+// code the free tool runs — so a headless browser can re-verify them by
+// pasting the sample inputs into the checker.
+
+export type PlanValuePoint = { title: string; body: string };
+export type PlanFaqEntry = { question: string; answer: string };
+
+export function PlanSample({ heading }: { heading: string }) {
+  const report = matchResume({ resume: sampleResume, posting: samplePosting });
+  const percent = report.fraction === null ? "—" : `${Math.round(report.fraction * 100)}%`;
+  return (
+    <section aria-label={heading} data-shipsite-plan-sample="" style={look.card}>
+      <p style={look.title}>{heading}</p>
+      <p style={look.aside}>
+        Sample: the operations analyst resume against its posting. The checker computes {report.numerator}/{report.denominator} ({percent}) from these exact inputs. Paste both texts into the free tool above and you will see the same fraction and the same missing terms.
+      </p>
+      <dl style={look.facts}>
+        <div style={look.fact}>
+          <dt style={look.factName}>Matched terms</dt>
+          <dd style={look.factValue}>{report.numerator} of {report.denominator}</dd>
+        </div>
+        <div style={look.fact}>
+          <dt style={look.factName}>Missing required terms</dt>
+          <dd style={look.factValue}>{report.requiredMissing.length ? report.requiredMissing.join(", ") : "none"}</dd>
+        </div>
+        <div style={look.fact}>
+          <dt style={look.factName}>Missing preferred terms</dt>
+          <dd style={look.factValue}>{report.preferredMissing.length ? report.preferredMissing.join(", ") : "none"}</dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
+export function PlanTrust({ valueTitle, valueLead, points, refundTitle, faq, sampleTitle }: {
+  valueTitle: string;
+  valueLead?: string;
+  points?: PlanValuePoint[];
+  refundTitle: string;
+  faq?: PlanFaqEntry[];
+  sampleTitle: string;
+}) {
+  const hasFaq = !!faq?.length;
+  if (!valueTitle.trim() && !hasFaq) return null;
+  const usable = points?.filter((point) => point.title.trim() || point.body.trim()) ?? [];
+  return (
+    <section data-shipsite-plan-trust="" style={look.card}>
+      {valueTitle.trim() ? <p style={look.title}>{valueTitle}</p> : null}
+      {valueLead?.trim() ? <p style={look.aside}>{valueLead}</p> : null}
+      {usable.length ? <ul style={look.list}>{usable.map((point, index) => (
+        <li key={index}><strong>{point.title}</strong>{point.body.trim() ? <> — {point.body}</> : null}</li>
+      ))}</ul> : null}
+      <PlanSample heading={sampleTitle} />
+      {hasFaq ? (
+        <div style={{ display: "grid", gap: "8px" }}>
+          {refundTitle.trim() ? <p style={look.title}>{refundTitle}</p> : null}
+          {faq!.map((entry, index) => (
+            <details key={index}>
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>{entry.question}</summary>
+              <p style={look.aside}>{entry.answer}</p>
+            </details>
+          ))}
+        </div>
+      ) : null}
+    </section>
   );
 }
