@@ -108,6 +108,115 @@
       }
     },
     {
+      "id": "before-after-lookups",
+      "title": "Before and after: adding the missing lookups to the sample resume (two real reports, numbers as the tool measures them)",
+      "body": "This comparison comes from running the tool's matching engine on its built-in sample pair twice, changing only the resume. Input and settings: the sample posting stays untouched in both runs; the sample resume ships as it is for the first run, then carries exactly one added bullet in the Operations Analyst role — \"Used lookups to reconcile the monthly figures.\" — for the second run. Observed result: the first report matches 15 of 26 terms, 15 / 26 ≈ 58%, with lookups among the eleven missing terms; the second report matches 16 of 26 terms, 16 / 26 ≈ 62%, and lookups moves to matched while the other ten missing terms stay missing. No other row in the two reports changes. Independent check: the first report is reproduced live on this page in the sample report below, computed by the same engine the tool runs, and you can reproduce the second by pasting the sample resume with that one bullet added, plus the sample posting, into the homepage tool and reading the fraction. To see how resume matching works at the term level, run the checker's sample on this page for the per-word coverage report, then [check your own resume and job description with the homepage tool](/).",
+      "table": {
+        "caption": "How resume matching works on the sample pair: two runs, one changed input",
+        "columns": [
+          "Measure",
+          "Run 1: shipped sample resume",
+          "Run 2: resume with the lookups bullet"
+        ],
+        "rows": [
+          [
+            "Posting text",
+            "The built-in sample posting, unchanged",
+            "The built-in sample posting, unchanged"
+          ],
+          [
+            "Resume text",
+            "The built-in sample resume",
+            "The sample resume plus \"Used lookups to reconcile the monthly figures.\""
+          ],
+          [
+            "Denominator (posting terms)",
+            "26",
+            "26"
+          ],
+          [
+            "Matched terms (numerator)",
+            "15",
+            "16"
+          ],
+          [
+            "Coverage fraction",
+            "15 / 26 ≈ 58%",
+            "16 / 26 ≈ 62%"
+          ],
+          [
+            "Term that flipped",
+            "None (baseline report)",
+            "lookups, matched directly"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "numerator-denominator",
+      "title": "Why adding words moves only the numerator: the posting decides the denominator",
+      "body": "Adding lookups raised the numerator from 15 to 16 while the denominator stayed at 26. The denominator is the term list the engine reads out of the posting, so editing your resume cannot change it. That is the core of how resume matching works: the posting defines the checklist and your resume answers it. The practical consequence is that a fair before-and-after comparison keeps the posting text identical between runs. If your second report counts 27 terms instead of 26, the posting box changed, not your resume's quality. Repeating a word you already matched adds nothing either — each posting term counts once, so the score only moves when a previously missing term becomes matched.",
+      "items": [
+        {
+          "title": "Only a missing term can raise the score",
+          "body": "The numerator is the count of distinct posting terms your resume covers. Extra mentions of covered terms, longer sentences and new sections that use no posting terms all leave it where it was."
+        },
+        {
+          "title": "Only the posting can move the denominator",
+          "body": "Trim or paste extra text into the job description and the term list — and with it every future fraction — changes. Keep one fixed posting per comparison."
+        }
+      ]
+    },
+    {
+      "id": "no-cross-posting-comparison",
+      "title": "Scores from two job descriptions cannot be compared directly",
+      "body": "A 62% on this sample and a 62% on your own posting are not the same result. One posting may ask for 26 terms, another for 45, and the terms themselves differ in what they demand of you. Resume matching is a coverage measure against one fixed posting, not a universal quality score. The valid comparison is the same posting twice — original resume versus edited resume — which is exactly what the before-and-after above does. Whenever you match resume to job description pairs from different companies, compare the missing-term lists side by side, not the percentages.",
+      "items": [
+        {
+          "title": "What to compare across postings",
+          "body": "Which required terms keep turning up missing, and whether you have honest experience behind them. Those repeats are the signal; the fraction alone is not."
+        }
+      ]
+    },
+    {
+      "id": "edit-order",
+      "title": "Order of edits: required → preferred → nice to have, one sentence at a time",
+      "body": "Work through the missing list in the posting's own priority: required terms first, then preferred, then nice to have. For each term, find real experience and rewrite one sentence in the words the posting uses — never invent what you did not do. Then rerun the check before touching the next term, so the report tells you which single edit moved the number. In the sample, one sentence about lookups moved 15 / 26 to 16 / 26; the remaining missing terms, such as querying and billing, would each need their own honest sentence. Run this way, resume keyword matching becomes an editing discipline rather than a one-shot fix, and this loop is how resume matching works in practice.",
+      "steps": [
+        {
+          "title": "Pick one missing term",
+          "body": "Take the highest-priority missing term and locate the work in your history it describes, if any."
+        },
+        {
+          "title": "Rewrite one sentence",
+          "body": "Say what you did in the posting's wording, inside a sentence that still reads well on its own."
+        },
+        {
+          "title": "Rerun and read the row",
+          "body": "Check again with the same posting. The term should flip to matched; if it did not, see the troubleshooting list below."
+        }
+      ]
+    },
+    {
+      "id": "score-not-moving",
+      "title": "Troubleshooting: three reasons the score did not move after you added words",
+      "body": "Resume keyword matching credits exact tokens, not meanings or word stems. If the fraction did not move after an edit, one of three things happened, and the report shows which.",
+      "items": [
+        {
+          "title": "The wording did not match",
+          "body": "The engine matches whole tokens, so a different form of the same idea can stay missing. In the sample, the resume says SQL queries while the posting asks for querying, and that term stays missing in both reports. Use the posting's exact spelling and form."
+        },
+        {
+          "title": "The denominator moved",
+          "body": "If the posting text changed between runs — an extra pasted line, a trimmed heading — the fraction shifts even with an unchanged resume. That is how resume matching works: the term list is the denominator, so compare runs only against one fixed posting."
+        },
+        {
+          "title": "The term was already matched",
+          "body": "Each posting term counts once. Adding a second mention of a keyword the report already lists as matched changes nothing, so read the report row before editing."
+        }
+      ]
+    },
+    {
       "id": "boilerplate-and-duplicates",
       "title": "Boilerplate is ignored and duplicates collapse",
       "body": "Job postings carry lines that are not requirements: equal-opportunity statements, affirmative-action and disability accommodation notices, salary and compensation lines, benefits such as insurance, 401(k), dental, vision, medical, paid time off and parental leave, apply-now prompts, requisition numbers, employment type and dates. The checker drops a line that matches any of those patterns before pulling terms from it, so words like 'benefits' or 'diversity' never become requirements. Take the tool's own sample posting and paste a standard benefits and equal-opportunity paragraph under it: the term list stays at the same 26 terms and the score stays 15 / 26.",
